@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64">
+  <rect width="32" height="32" fill="none"/>
+  <!-- 哪吒 - 三坛海会大神：双髻、混天绫、乾坤圈、风火轮 -->
+  <!-- 双髻 -->
+  <rect x="9" y="4" width="4" height="4" fill="#1a1a1a"/>
+  <rect x="19" y="4" width="4" height="4" fill="#1a1a1a"/>
+  <rect x="10" y="3" width="2" height="1" fill="#1a1a1a"/>
+  <rect x="20" y="3" width="2" height="1" fill="#1a1a1a"/>
+  <rect x="10" y="5" width="2" height="1" fill="#d62828"/>
+  <rect x="20" y="5" width="2" height="1" fill="#d62828"/>
+  <!-- 头部 -->
+  <rect x="11" y="7" width="10" height="2" fill="#1a1a1a"/>
+  <rect x="11" y="9" width="10" height="6" fill="#F4C095"/>
+  <rect x="10" y="10" width="1" height="4" fill="#F4C095"/>
+  <rect x="21" y="10" width="1" height="4" fill="#F4C095"/>
+  <!-- 眉心朱砂与眼睛 -->
+  <rect x="15" y="9" width="2" height="1" fill="#d62828"/>
+  <rect x="13" y="11" width="2" height="2" fill="#1a1a1a"/>
+  <rect x="17" y="11" width="2" height="2" fill="#1a1a1a"/>
+  <rect x="13" y="11" width="1" height="1" fill="#ffffff"/>
+  <rect x="17" y="11" width="1" height="1" fill="#ffffff"/>
+  <!-- 嘴 -->
+  <rect x="15" y="14" width="2" height="1" fill="#c0392b"/>
+  <!-- 乾坤圈 -->
+  <rect x="10" y="15" width="12" height="2" fill="#ffd23f"/>
+  <rect x="10" y="16" width="12" height="1" fill="#b8860b"/>
+  <!-- 莲花肚兜 -->
+  <rect x="11" y="17" width="10" height="6" fill="#e0447f"/>
+  <rect x="13" y="18" width="6" height="4" fill="#ff8fc7"/>
+  <rect x="15" y="19" width="2" height="2" fill="#2e8b57"/>
+  <!-- 手臂 -->
+  <rect x="9" y="17" width="2" height="5" fill="#F4C095"/>
+  <rect x="21" y="17" width="2" height="5" fill="#F4C095"/>
+  <!-- 混天绫 -->
+  <rect x="6" y="13" width="3" height="2" fill="#e3170a"/>
+  <rect x="4" y="15" width="3" height="3" fill="#e3170a"/>
+  <rect x="3" y="18" width="3" height="3" fill="#ff4d4d"/>
+  <rect x="23" y="16" width="3" height="2" fill="#e3170a"/>
+  <rect x="25" y="18" width="3" height="3" fill="#e3170a"/>
+  <rect x="26" y="21" width="3" height="3" fill="#ff4d4d"/>
+  <rect x="27" y="24" width="2" height="2" fill="#e3170a"/>
+  <!-- 绿裤 -->
+  <rect x="11" y="23" width="4" height="3" fill="#2e8b57"/>
+  <rect x="17" y="23" width="4" height="3" fill="#2e8b57"/>
+  <!-- 风火轮 -->
+  <rect x="9" y="26" width="7" height="3" fill="#ffd23f"/>
+  <rect x="17" y="26" width="7" height="3" fill="#ffd23f"/>
+  <rect x="11" y="27" width="3" height="1" fill="#d62828"/>
+  <rect x="19" y="27" width="3" height="1" fill="#d62828"/>
+  <rect x="8" y="29" width="9" height="2" fill="#ff6a00"/>
+  <rect x="16" y="29" width="9" height="2" fill="#ff6a00"/>
+  <rect x="9" y="30" width="2" height="1" fill="#ffd000"/>
+  <rect x="13" y="30" width="2" height="1" fill="#ffd000"/>
+  <rect x="18" y="30" width="2" height="1" fill="#ffd000"/>
+  <rect x="22" y="30" width="2" height="1" fill="#ffd000"/>
+</svg>

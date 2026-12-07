@@ -1,17 +1,21 @@
-<svg width="32" height="32" xmlns="http://www.w3.org/2000/svg">
-  <!-- Fire Lance - 火尖枪 -->
-  <!-- Spear shaft -->
-  <rect x="15" y="8" width="2" height="20" fill="#8B4513"/>
-  <!-- Spearhead -->
-  <polygon points="16,2 12,8 20,8" fill="#C0C0C0"/>
-  <polygon points="16,4 14,8 18,8" fill="#E8E8E8"/>
-  <!-- Fire effect -->
-  <rect x="12" y="6" width="2" height="3" fill="#FF4500" opacity="0.7"/>
-  <rect x="18" y="6" width="2" height="3" fill="#FF4500" opacity="0.7"/>
-  <rect x="13" y="4" width="1" height="2" fill="#FFD700" opacity="0.8"/>
-  <rect x="18" y="4" width="1" height="2" fill="#FFD700" opacity="0.8"/>
-  <!-- Red tassel -->
-  <rect x="13" y="10" width="6" height="2" fill="#DC143C"/>
-  <rect x="12" y="12" width="2" height="3" fill="#DC143C" opacity="0.8"/>
-  <rect x="18" y="12" width="2" height="3" fill="#DC143C" opacity="0.8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 火尖枪: Red Boy's spear with a flame-shaped tip and red tassel -->
+  <defs>
+    <linearGradient id="tip" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#b30000"/>
+      <stop offset="0.5" stop-color="#ff6a00"/>
+      <stop offset="1" stop-color="#fff176"/>
+    </linearGradient>
+    <radialGradient id="heat" cx="0.5" cy="0.25" r="0.5">
+      <stop offset="0" stop-color="#ffb000" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ff3d00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="16" rx="16" ry="16" fill="url(#heat)"/>
+  <path d="M32 1 C38 8 39 15 35 22 C37 17 34 14 32 12 C30 14 27 17 29 22 C25 15 26 8 32 1 Z" fill="url(#tip)"/>
+  <path d="M32 6 L36 20 L32 26 L28 20 Z" fill="#e8eef2" stroke="#8a96a3" stroke-width="0.8"/>
+  <path d="M26 26 L38 26 L35 29 L29 29 Z" fill="#d4a017"/>
+  <path d="M29 29 q-6 6 -4 12 M32 29 q0 7 -1 13 M35 29 q6 6 4 12" stroke="#e3170a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <rect x="30.5" y="29" width="3" height="33" fill="#5a2d0c"/>
+  <rect x="30.5" y="58" width="3" height="4" fill="#d4a017"/>
 </svg>

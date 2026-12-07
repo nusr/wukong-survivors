@@ -1,17 +1,25 @@
-<svg width="32" height="32" xmlns="http://www.w3.org/2000/svg">
-  <!-- Twin Blades - 双刃刀 -->
-  <!-- Left blade -->
-  <rect x="6" y="12" width="2" height="12" fill="#8B4513"/>
-  <polygon points="7,8 5,12 9,12" fill="#C0C0C0"/>
-  <polygon points="7,9 6,12 8,12" fill="#E8E8E8"/>
-  <!-- Right blade -->
-  <rect x="24" y="12" width="2" height="12" fill="#8B4513"/>
-  <polygon points="25,8 23,12 27,12" fill="#C0C0C0"/>
-  <polygon points="25,9 24,12 26,12" fill="#E8E8E8"/>
-  <!-- Cross guard -->
-  <rect x="5" y="13" width="4" height="1" fill="#DAA520"/>
-  <rect x="23" y="13" width="4" height="1" fill="#DAA520"/>
-  <!-- Motion blur effect -->
-  <rect x="10" y="10" width="12" height="2" fill="#C0C0C0" opacity="0.3"/>
-  <rect x="11" y="8" width="10" height="1" fill="#FFFFFF" opacity="0.4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 双刃刀: the Tiger Vanguard's crossed twin sabres -->
+  <defs>
+    <linearGradient id="steel" x1="0" x2="1">
+      <stop offset="0" stop-color="#7f8c99"/>
+      <stop offset="0.5" stop-color="#f2f7fb"/>
+      <stop offset="1" stop-color="#8d99a6"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-22 32 34)">
+    <path d="M30 4 Q37 14 35 40 L29 40 Q30 18 30 4 Z" fill="url(#steel)" stroke="#4d5966" stroke-width="0.8"/>
+    <rect x="25" y="40" width="14" height="3" rx="1" fill="#d4a017"/>
+    <rect x="29.5" y="43" width="5" height="12" rx="1.5" fill="#6b3a1e"/>
+    <circle cx="32" cy="57" r="2.5" fill="#d4a017"/>
+    <path d="M32 57 q-4 4 -2 8" stroke="#d62828" stroke-width="2" fill="none"/>
+  </g>
+  <g transform="rotate(22 32 34)">
+    <path d="M34 4 Q27 14 29 40 L35 40 Q34 18 34 4 Z" fill="url(#steel)" stroke="#4d5966" stroke-width="0.8"/>
+    <rect x="25" y="40" width="14" height="3" rx="1" fill="#d4a017"/>
+    <rect x="29.5" y="43" width="5" height="12" rx="1.5" fill="#6b3a1e"/>
+    <circle cx="32" cy="57" r="2.5" fill="#d4a017"/>
+    <path d="M32 57 q4 4 2 8" stroke="#d62828" stroke-width="2" fill="none"/>
+  </g>
+  <path d="M22 10 l1.5 3 3 1.5 -3 1.5 -1.5 3 -1.5 -3 -3 -1.5 3 -1.5z" fill="#ffffff" opacity="0.9"/>
 </svg>

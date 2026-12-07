@@ -1,14 +1,23 @@
-<svg width="32" height="32" xmlns="http://www.w3.org/2000/svg">
-  <!-- Wind Tamer Pearl - 定风珠 -->
-  <!-- Main pearl -->
-  <circle cx="16" cy="16" r="10" fill="#87CEEB"/>
-  <circle cx="16" cy="16" r="7" fill="#B0E0E6"/>
-  <circle cx="16" cy="16" r="4" fill="#E0FFFF"/>
-  <!-- Wind swirls -->
-  <path d="M 8,16 Q 10,12 12,16" stroke="#FFFFFF" stroke-width="2" fill="none" opacity="0.6"/>
-  <path d="M 20,16 Q 22,20 24,16" stroke="#FFFFFF" stroke-width="2" fill="none" opacity="0.6"/>
-  <path d="M 16,8 Q 12,10 16,12" stroke="#FFFFFF" stroke-width="2" fill="none" opacity="0.6"/>
-  <path d="M 16,20 Q 20,22 16,24" stroke="#FFFFFF" stroke-width="2" fill="none" opacity="0.6"/>
-  <!-- Highlight -->
-  <circle cx="13" cy="13" r="2" fill="#FFFFFF" opacity="0.7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 定风珠: a luminous pearl that commands the winds -->
+  <defs>
+    <radialGradient id="pearl" cx="0.38" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#d8fff4"/>
+      <stop offset="0.8" stop-color="#5fc9b0"/>
+      <stop offset="1" stop-color="#2a7f6f"/>
+    </radialGradient>
+    <radialGradient id="aura">
+      <stop offset="0.45" stop-color="#9ff5e0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#9ff5e0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="url(#aura)"/>
+  <path d="M32 6 a26 26 0 0 1 26 26" stroke="#e8fffa" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M32 58 a26 26 0 0 1 -26 -26" stroke="#e8fffa" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M50 14 a22 22 0 0 1 4 10" stroke="#bff7ea" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M14 50 a22 22 0 0 1 -4 -10" stroke="#bff7ea" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="16" fill="url(#pearl)" stroke="#e8fffa" stroke-width="1"/>
+  <path d="M24 34 q4 -8 12 -6 q-6 2 -6 6 q0 4 6 4 q-8 4 -12 -4z" fill="#2a7f6f" opacity="0.55"/>
+  <ellipse cx="27" cy="26" rx="4" ry="2.5" fill="#ffffff" opacity="0.9" transform="rotate(-30 27 26)"/>
 </svg>

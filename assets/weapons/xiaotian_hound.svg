@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 哮天犬: Erlang Shen's celestial hound mid-leap (faces right) -->
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a4a52"/>
+      <stop offset="1" stop-color="#16161a"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop offset="0.5" stop-color="#9fd3ff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#9fd3ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="36" rx="31" ry="24" fill="url(#aura)"/>
+  <path d="M10 30 q-8 -8 -4 -16 q4 8 10 10" fill="url(#fur)"/>
+  <path d="M12 30 C14 24 24 22 34 24 L44 22 C48 22 50 26 48 30 L46 38 C44 42 38 44 32 42 L20 42 C14 42 10 36 12 30 Z" fill="url(#fur)"/>
+  <path d="M10 40 l-6 10 l5 2 l7 -9z M20 41 l-2 12 l5 1 l3 -12z" fill="#1d1d22"/>
+  <path d="M38 41 l4 11 l5 -1 l-3 -11z M44 36 l10 8 l3 -4 l-9 -7z" fill="#1d1d22"/>
+  <path d="M40 24 C42 14 50 12 56 16 L62 20 C63 22 62 24 60 24 L54 26 C52 30 46 30 42 28 Z" fill="url(#fur)"/>
+  <path d="M46 14 l2 -9 l5 9z" fill="#2b2b31"/>
+  <circle cx="53" cy="18" r="1.8" fill="#ffd23f"/>
+  <path d="M56 24 l6 -1" stroke="#ffffff" stroke-width="1.2"/>
+  <path d="M36 26 q2 6 0 10" stroke="#d62828" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="36" cy="37" r="2.2" fill="#ffd23f"/>
+</svg>
