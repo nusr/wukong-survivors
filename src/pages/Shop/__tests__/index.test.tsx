@@ -14,6 +14,7 @@ describe("Shop Component", () => {
       speed: 1,
       attack: 1,
       health: 2,
+      spentGold: 700,
     });
   });
 
@@ -75,9 +76,10 @@ describe("Shop Component", () => {
     fireEvent.click(resetButton);
 
     expect(window.confirm).toHaveBeenCalledWith(
-      "Reset all upgrades? You will get back 100% of spent gold.",
+      "Reset all upgrades? You will get back 100% of spent gold.\nWill refund 700 gold",
     );
     expect(useSaveStore.getState().luck).toBe(0);
+    expect(useSaveStore.getState().totalGold).toBe(1500 + 700);
   });
 
   it("should not call resetPermanentUpgrades when reset is cancelled", async () => {
@@ -90,8 +92,26 @@ describe("Shop Component", () => {
     fireEvent.click(resetButton);
 
     expect(window.confirm).toHaveBeenCalledWith(
-      "Reset all upgrades? You will get back 100% of spent gold.",
+      "Reset all upgrades? You will get back 100% of spent gold.\nWill refund 700 gold",
     );
+    expect(useSaveStore.getState().luck).toBe(3);
+  });
+
+  it("should disable reset when nothing has been spent", () => {
+    useSaveStore.setState({ spentGold: 0 });
+    render(<Shop onBack={() => {}} />);
+
+    expect(screen.getByTestId("reset-upgrades-button")).toBeDisabled();
+  });
+
+  it("should display percentage upgrades as percentages", () => {
+    useSaveStore.setState({ critRate: 3 });
+    render(<Shop onBack={() => {}} />);
+
+    const card = screen.getByTestId("upgrade-card-critRate");
+    expect(card).toHaveTextContent("+6%");
+    expect(card).toHaveTextContent("+8%");
+    expect(card).not.toHaveTextContent("0.06");
   });
 
   it("should disable purchase button when cannot afford", async () => {

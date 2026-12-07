@@ -28,11 +28,8 @@ jobs:
           node-version: lts/*
           cache: yarn
 
-      - name: Install yarn and dependencies
+      - name: Install dependencies
         run: yarn install --frozen-lockfile
-
-      - name: Install yarn and dependencies
-        run: yarn playwright install --with-deps
 
       - name: Lint
         run: yarn lint
@@ -53,12 +50,18 @@ jobs:
           report_type: coverage
           token: ${{ secrets.CODECOV_TOKEN }}
 
+      # Only needed for e2e, so fast checks above fail without waiting on it
+      - name: Install Playwright browsers
+        run: yarn playwright install --with-deps
+
       - name: Run e2e tests
+        id: local_e2e
         run: yarn e2e
         env:
           CI: true
 
       - name: Upload Playwright test report
+        if: always() && (steps.local_e2e.outcome == 'success' || steps.local_e2e.outcome == 'failure')
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report
@@ -94,6 +97,7 @@ jobs:
           exit 1
 
       - name: Run production e2e tests
+        id: production_e2e
         if: github.ref == 'refs/heads/main'
         run: yarn e2e
         env:
@@ -101,7 +105,7 @@ jobs:
           TEST_ENV: production
 
       - name: Upload production Playwright test report
-        if: github.ref == 'refs/heads/main'
+        if: always() && (steps.production_e2e.outcome == 'success' || steps.production_e2e.outcome == 'failure')
         uses: actions/upload-artifact@v7
         with:
           name: playwright-prod-report

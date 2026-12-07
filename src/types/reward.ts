@@ -38,7 +38,13 @@ export type WeaponType =
   | "diamond_snare" // 金刚琢
   | "exquisite_pagoda" // 玲珑宝塔
   | "nine_tooth_rake" // 九齿钉耙
-  | "dragon_scale_sword"; // 龙鳞剑
+  | "dragon_scale_sword" // 龙鳞剑
+  | "samadhi_fire" // 三昧真火
+  | "golden_cymbals" // 金铙
+  | "spider_silk" // 盘丝
+  | "lotus_lantern" // 宝莲灯
+  | "monkey_hairs" // 毫毛分身
+  | "xiaotian_hound"; // 哮天犬
 
 // 丹药类型（黑神话悟空）
 export type ElixirType =

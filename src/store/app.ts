@@ -38,10 +38,12 @@ const checkUnlocks = (): Partial<States> => {
   const unlockedMapIds: MapType[] = [];
   const unlockedCharacterIds: CharacterType[] = [];
 
-  const chapters = completedChapters.map((c) => {
-    const item = MAPS.find((m) => m.id === c);
-    return item?.chapter ?? 0;
-  });
+  const chapters = new Set(
+    completedChapters.map((c) => {
+      const item = MAPS.find((m) => m.id === c);
+      return item?.chapter ?? 0;
+    }),
+  );
 
   // Check map unlock
   MAPS.forEach((map) => {
@@ -53,7 +55,7 @@ const checkUnlocks = (): Partial<States> => {
           unlocked = true;
           break;
         case "chapter":
-          unlocked = chapters.includes(map.unlockCondition.value);
+          unlocked = chapters.has(map.unlockCondition.value);
           break;
       }
 
@@ -79,10 +81,10 @@ const checkUnlocks = (): Partial<States> => {
           unlocked = state.bestSurvivalTime >= char.unlockCondition.value;
           break;
         case "gold":
-          unlocked = state.totalGold >= char.unlockCondition.value;
+          unlocked = state.lifetimeGold >= char.unlockCondition.value;
           break;
         case "chapter": {
-          unlocked = chapters.includes(char.unlockCondition.value);
+          unlocked = chapters.has(char.unlockCondition.value);
           break;
         }
       }

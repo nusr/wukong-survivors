@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import {
   Weapon,
+  WeaponManager,
   GoldenStaff,
   FireproofCloak,
   RuyiStaff,
@@ -29,6 +30,12 @@ import {
   DemonRevealingMirror,
   SeaCalmingNeedle,
   EightTrigramsFurnace,
+  GoldenCymbals,
+  LotusLantern,
+  MonkeyHairs,
+  SpiderSilk,
+  XiaotianHound,
+  shuffle,
 } from "../weapon";
 import { WEAPONS } from "../../constant";
 import type { Enemy } from "../enemy";
@@ -124,6 +131,26 @@ describe("Weapon Base Class", () => {
     vi.clearAllMocks();
 
     goldenStaff = new GoldenStaff(mockScene as any, mockPlayer as any);
+  });
+
+  describe("WeaponManager targeting", () => {
+    it("orders living enemies by their current distance on every update", () => {
+      Object.assign(mockPlayer.sprite, { x: 0, y: 0 });
+      const manager = new WeaponManager(mockScene as any, mockPlayer as any);
+      const update = vi.fn();
+      manager.getWeapons().push({ update } as unknown as Weapon);
+      const near = { sprite: { x: 1, y: 0 }, isDead: false } as Enemy;
+      const far = { sprite: { x: 10, y: 0 }, isDead: false } as Enemy;
+      const dead = { sprite: { x: 0, y: 0 }, isDead: true } as Enemy;
+
+      manager.update(0, [far, dead, near]);
+      const firstFrame = update.mock.calls[0][1];
+      expect(firstFrame).toEqual([near, far]);
+      near.sprite.x = 20;
+      manager.update(1, [far, dead, near]);
+      expect([...update.mock.calls[1][1]]).toEqual([far, near]);
+      expect(firstFrame).toEqual([near, far]);
+    });
   });
 
   it("should initialize with correct properties", () => {
@@ -287,6 +314,16 @@ describe("Weapon Base Class", () => {
     expect(testWeapon.rotationAngle).toBeGreaterThan(initialRotationAngle);
     // Fire method should not be called for orb weapons (they have their own logic)
     expect(fireSpy).not.toHaveBeenCalled();
+  });
+
+  it("rotates orbs at the same speed across frame rates", () => {
+    const fast = new TestWeapon(mockScene as any, mockPlayer as any, true);
+    const slow = new TestWeapon(mockScene as any, mockPlayer as any, true);
+    fast.rotationSpeed = slow.rotationSpeed = 2;
+    for (let i = 0; i < 60; i++) fast.update(i, [], 1000 / 60);
+    for (let i = 0; i < 30; i++) slow.update(i, [], 1000 / 30);
+    expect(fast.rotationAngle).toBeCloseTo(slow.rotationAngle);
+    expect(fast.rotationAngle).toBeCloseTo(2);
   });
 });
 
@@ -1248,5 +1285,203 @@ describe("EightTrigramsFurnace Weapon", () => {
     expect(eightTrigramsFurnace.level).toBe(initialLevel + 1);
     expect(eightTrigramsFurnace.damage).toBeGreaterThan(initialDamage);
     expect(eightTrigramsFurnace.coolDown).toBeLessThanOrEqual(initialCoolDown);
+  });
+});
+
+describe("Weapon effects", () => {
+  const makeSprite = (x = 0, y = 0): any => ({
+    x,
+    y,
+    active: true,
+    rotation: 0,
+    scale: 1,
+    setCircle: vi.fn(),
+    setDisplaySize: vi.fn(),
+    setVelocity: vi.fn(),
+    setRotation: vi.fn(),
+    setAngularVelocity: vi.fn(),
+    setFlipX: vi.fn(),
+    setAlpha: vi.fn(),
+    setDepth: vi.fn(),
+    setPosition: vi.fn(),
+    destroy: vi.fn(),
+  });
+
+  const makeGraphics = (): any =>
+    new Proxy({}, { get: () => vi.fn().mockReturnThis() });
+
+  let children: any[];
+  let enemies: any[];
+  let scene: any;
+  let player: any;
+
+  const makeEnemy = (x: number, y: number): any => ({
+    sprite: { x, y },
+    isDead: false,
+    health: 100,
+    takeDamage: vi.fn(),
+    applySlow: vi.fn(),
+    knockback: vi.fn(),
+  });
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    children = [];
+    enemies = [];
+    scene = {
+      textures: { exists: vi.fn(() => true) },
+      physics: {
+        add: {
+          sprite: vi.fn((x: number, y: number) => makeSprite(x, y)),
+          group: vi.fn(() => ({
+            create: vi.fn((x: number, y: number) => {
+              const sprite = makeSprite(x, y);
+              children.push(sprite);
+              return sprite;
+            }),
+            getChildren: vi.fn(() => children),
+          })),
+        },
+      },
+      add: {
+        image: vi.fn((x: number, y: number) => makeSprite(x, y)),
+        graphics: vi.fn(makeGraphics),
+      },
+      tweens: {
+        add: vi.fn((config: any) => config.onComplete?.()),
+      },
+      time: {
+        now: 0,
+        delayedCall: vi.fn(),
+        addEvent: vi.fn(),
+      },
+      getPlayerPosition: vi.fn(() => ({ x: 0, y: 0 })),
+      getEnemies: vi.fn(() => enemies),
+      playPlayerFireSound: vi.fn(),
+    };
+    player = {
+      sprite: { body: { velocity: { x: 0, y: 0 } } },
+      critRate: 0,
+      attack: 10,
+    };
+  });
+
+  it("shuffle should not mutate the shared enemy list", () => {
+    const list = [1, 2, 3, 4, 5];
+    const result = shuffle(list);
+    expect(list).toEqual([1, 2, 3, 4, 5]);
+    expect([...result].sort()).toEqual(list);
+  });
+
+  it("ThunderDrum should not reorder the enemies passed to other weapons", () => {
+    const drum = new ThunderDrum(scene, player);
+    enemies = [makeEnemy(10, 0), makeEnemy(20, 0), makeEnemy(30, 0)];
+    const order = [...enemies];
+    (drum as any).fire(enemies);
+    expect(enemies).toEqual(order);
+  });
+
+  it("level 5 bonus damage should not include player attack", () => {
+    const mace = new Mace(scene, player);
+    for (let i = 0; i < 4; i++) mace.upgrade();
+    const expected =
+      WEAPONS.mace.baseDamage + 4 * 15 /* epic per-level */ + 5 + player.attack;
+    expect(mace.damage).toBe(expected);
+  });
+
+  it("projectiles should face their travel direction", () => {
+    const staff = new GoldenStaff(scene, player);
+    enemies = [makeEnemy(0, 100)];
+    (staff as any).fire(enemies);
+    const angle = Math.PI / 2;
+    expect(children[0].setRotation).toHaveBeenCalledWith(angle + Math.PI / 2);
+  });
+
+  it("projectiles should fire toward the nearest enemy when there are more projectiles than enemies", () => {
+    const blades = new TwinBlades(scene, player);
+    enemies = [makeEnemy(0, 100)];
+    (blades as any).fire(enemies);
+    children.forEach((p) => {
+      const [vx, vy] = p.setVelocity.mock.calls[0];
+      expect(vy).toBeGreaterThan(0);
+      expect(Math.abs(vx)).toBeLessThan(1e-6);
+    });
+  });
+
+  it("WindFireWheels should add a third wheel at level 5", () => {
+    const wheels = new WindFireWheels(scene, player);
+    for (let i = 0; i < 4; i++) wheels.upgrade();
+    expect(wheels.orbs).toHaveLength(3);
+  });
+
+  it("LotusLantern should chain to distinct enemies within range with decaying damage", () => {
+    const lantern = new LotusLantern(scene, player);
+    const a = makeEnemy(50, 0);
+    const b = makeEnemy(120, 0);
+    const c = makeEnemy(10000, 0);
+    (lantern as any).fire([a, b, c]);
+
+    expect(a.takeDamage).toHaveBeenCalledTimes(1);
+    expect(b.takeDamage).toHaveBeenCalledTimes(1);
+    expect(c.takeDamage).not.toHaveBeenCalled();
+    expect(b.takeDamage.mock.calls[0][0]).toBeLessThan(
+      a.takeDamage.mock.calls[0][0],
+    );
+  });
+
+  it("GoldenCymbals should damage and stun enemies inside the trap", () => {
+    const cymbals = new GoldenCymbals(scene, player);
+    const inside = makeEnemy(10, 10);
+    const outside = makeEnemy(1000, 0);
+    (cymbals as any).fire([inside, outside]);
+
+    expect(inside.takeDamage).toHaveBeenCalled();
+    expect(inside.applySlow).toHaveBeenCalledWith(0, expect.any(Number));
+    expect(outside.takeDamage).not.toHaveBeenCalled();
+  });
+
+  it("SpiderSilk projectiles should web and slow enemies around the hit", () => {
+    const silk = new SpiderSilk(scene, player);
+    const hit = makeEnemy(100, 0);
+    const nearby = makeEnemy(120, 0);
+    const far = makeEnemy(600, 0);
+    enemies = [hit, nearby, far];
+    (silk as any).fire(enemies);
+
+    children[0].onHit(hit);
+
+    expect(hit.applySlow).toHaveBeenCalled();
+    expect(nearby.applySlow).toHaveBeenCalled();
+    expect(far.applySlow).not.toHaveBeenCalled();
+  });
+
+  it("MonkeyHairs clones should home in on their targets", () => {
+    const hairs = new MonkeyHairs(scene, player);
+    hairs.coolDown = Number.MAX_SAFE_INTEGER;
+    const target = makeEnemy(0, 200);
+    (hairs as any).fire([target]);
+    const clone = children[0];
+    clone.setVelocity.mockClear();
+
+    hairs.update(1, [target]);
+
+    const [vx, vy] = clone.setVelocity.mock.calls[0];
+    const expected = Math.atan2(
+      target.sprite.y - clone.y,
+      target.sprite.x - clone.x,
+    );
+    expect(Math.atan2(vy, vx)).toBeCloseTo(expected);
+  });
+
+  it("XiaotianHound should chase the nearest enemy and return when none remain", () => {
+    const hound = new XiaotianHound(scene, player);
+    const sprite = hound.orbs[0].sprite as any;
+
+    hound.update(0, [makeEnemy(200, 0)]);
+    expect(sprite.setVelocity.mock.calls.at(-1)[0]).toBeGreaterThan(0);
+
+    sprite.x = 300;
+    hound.update(0, []);
+    expect(sprite.setVelocity.mock.calls.at(-1)[0]).toBeLessThan(0);
   });
 });

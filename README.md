@@ -12,6 +12,10 @@ Wukong Survivors is a roguelike survivor game inspired by _Black Myth: Wukong_ a
 
 The game supports PC, mobile, and tablet devices.
 
+Use WASD or the arrow keys to move on desktop, or the on-screen joystick on
+touch devices. Character and chapter cards can also be selected with Tab and
+Enter or Space.
+
 ![GIF](./public/assets/demo.gif)
 
 [Onlnie Demo](https://nusr.github.io/wukong-survivors/)
@@ -22,9 +26,9 @@ Mobile users can scan the QR Code below to play instantly.
 
 ### ✨ Key Features
 
-- 🐵 **24 Playable Characters** - Unlock iconic characters from Journey to the West, including the Destined One, Black Bear Guai, Bull King, Erlang Shen, and more
+- 🐵 **35 Playable Characters** - Unlock iconic characters from Journey to the West, including the Destined One, Bull King, Erlang Shen, Nezha, Guanyin, the Six-Eared Macaque, and more
 - 🗺️ **6 Unique Chapters** - Explore diverse maps from Black Wind Mountain to Mount Sumeru
-- ⚔️ **15 Legendary Weapons** - Collect and upgrade powerful weapons like the Golden Staff, Fire-Tipped Spear, and Plantain Fan
+- ⚔️ **41 Mythical Weapons** - Collect, craft and upgrade weapons like the Golden Staff, Plantain Fan, Samadhi Fire, Lotus Lantern and the Xiaotian Hound companion
 - 🎯 **Roguelike Progression** - Each run offers different upgrades and elixirs to create unique builds
 - 💪 **Permanent Upgrades** - Spend gold to permanently enhance attack, health, armor, luck, and speed
 - 🌍 **Multi-language Support** - Available in 10 languages: English, 中文, 日本語, 한국어, Français, Deutsch, Español, Português, Русский, 繁體中文
@@ -76,8 +80,15 @@ npm run preview
 npm test
 
 # Run end-to-end tests
-npm run test:e2e
+npm run e2e
+
+# Lint, type-check and format
+npm run lint
+npm run type-check
+npm run format
 ```
+
+A pre-commit hook runs `oxlint --fix` and the related unit tests on staged files (via lint-staged), followed by a type check.
 
 ## 🏗️ Tech Stack
 

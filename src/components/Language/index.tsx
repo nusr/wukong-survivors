@@ -14,7 +14,9 @@ const LanguageSelect = () => {
       value={language}
       className={styles.languageSelector}
       onChange={(e) => {
-        i18n.changeLanguage(e.target.value as Language);
+        i18n.changeLanguage(e.target.value as Language).catch((error) => {
+          console.error("Failed to change language", error);
+        });
       }}
       id="select-language"
     >

@@ -1,4 +1,7 @@
 import { test, expect } from "./util";
+import { CHARACTERS_DATA } from "../src/constant/characters";
+
+const CHARACTER_COUNT = Object.keys(CHARACTERS_DATA).length;
 
 test("character select page loads correctly", async ({ page }) => {
   // Navigate to character select page
@@ -15,8 +18,8 @@ test("character select page loads correctly", async ({ page }) => {
 
   // Check that character cards are present
   const characterCards = page.locator('[data-testid^="character-card-"]');
-  // Expect 28 character cards based on CHARACTERS_DATA constant
-  await expect(characterCards).toHaveCount(28);
+  // One card per entry in CHARACTERS_DATA
+  await expect(characterCards).toHaveCount(CHARACTER_COUNT);
 
   // Check that start and back buttons are present
   await expect(page.locator('[data-testid="start-button"]')).toBeVisible();

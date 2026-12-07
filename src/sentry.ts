@@ -1,5 +1,3 @@
-import * as Sentry from "@sentry/react";
-
 declare global {
   interface Window {
     __bundle_info?: {
@@ -9,33 +7,30 @@ declare global {
   }
 }
 
-if (
-  typeof window !== "undefined" &&
-  window.location.hostname === "nusr.github.io" &&
-  !Sentry.isInitialized()
-) {
+const SENTRY_HOST = "nusr.github.io";
+
+/**
+ * Error monitoring only runs on the production site, so the SDK is loaded
+ * lazily there instead of being shipped in every visitor's initial bundle.
+ */
+export async function initSentry(): Promise<void> {
+  if (
+    typeof window === "undefined" ||
+    window.location.hostname !== SENTRY_HOST
+  ) {
+    return;
+  }
+
+  const Sentry = await import("./sentryClient");
+  if (Sentry.isInitialized()) return;
+
   Sentry.init({
     dsn: "https://b292d91ba509038c141ecfc7d10e7bb7@o4506851168092160.ingest.us.sentry.io/4506851171041280",
-    integrations: [
-      // If you're using react router, use the integration for your react router version instead.
-      // Learn more at
-      // https://docs.sentry.io/platforms/javascript/guides/react/configuration/integrations/react-router/
-      Sentry.browserTracingIntegration(),
-      Sentry.replayIntegration(),
-    ],
-    // Set tracesSampleRate to 1.0 to capture 100%
-    // of transactions for tracing.
-    // Learn more at
+    integrations: [Sentry.browserTracingIntegration()],
+    // Sample a fraction of sessions for performance tracing
     // https://docs.sentry.io/platforms/javascript/configuration/options/#traces-sample-rate
-    tracesSampleRate: 1.0,
-    // Set `tracePropagationTargets` to control for which URLs trace propagation should be enabled
+    tracesSampleRate: 0.1,
     tracePropagationTargets: [/^https:\/\/nusr\.github\.io/],
-    // Capture Replay for 10% of all sessions,
-    // plus for 100% of sessions with an error
-    // Learn more at
-    // https://docs.sentry.io/platforms/javascript/session-replay/configuration/#general-integration-configuration
-    replaysSessionSampleRate: 0.1,
-    replaysOnErrorSampleRate: 1.0,
     release: window.__bundle_info?.commit_id,
   });
 }

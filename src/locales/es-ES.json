@@ -155,6 +155,30 @@
       "name": "Caballo Dragón Blanco",
       "description": "Príncipe Dragón en forma de caballo, corcel celestial veloz"
     },
+    "nezha": {
+      "name": "Nezha",
+      "description": "Tercer Príncipe Loto, guerrero veloz con el Anillo del Universo"
+    },
+    "silver_horn_king": {
+      "name": "Rey Cuerno de Plata",
+      "description": "Demonio de la Cueva del Loto, ata enemigos con la Cuerda Dorada"
+    },
+    "golden_horn_king": {
+      "name": "Rey Cuerno de Oro",
+      "description": "Rey demonio de la Cueva del Loto con la Calabaza de Oro Púrpura"
+    },
+    "guanyin": {
+      "name": "Guanyin",
+      "description": "Bodhisattva de la Misericordia, gran fortuna y el Frasco de Pureza de Jade"
+    },
+    "chenxiang": {
+      "name": "Chenxiang",
+      "description": "Joven héroe que partió la montaña, empuña la Linterna de Loto"
+    },
+    "six_eared_macaque": {
+      "name": "Macaco de Seis Orejas",
+      "description": "El falso Rey Mono, comanda innumerables clones de mono"
+    },
     "unlockCharacter": "Desbloquear personaje",
     "locked": "Bloqueado",
     "unlockCondition": "Condición de Desbloqueo",
@@ -163,6 +187,10 @@
     "title": "Personaje"
   },
   "maps": {
+    "cleared": "Completado",
+    "firstClearReward": "Recompensa de primera vez",
+    "clearReward": "Recompensa",
+    "enemyStrength": "PV enemigos al final",
     "chapter1": {
       "name": "Capítulo 1 - Guarida de Lobos y Tigres",
       "description": "Primeros pasos en el viaje, pruebas de la Montaña del Viento Negro"
@@ -199,6 +227,9 @@
     "chapter": "Completa el Capítulo {value} "
   },
   "shop": {
+    "level": "Nivel",
+    "effect": "Actual",
+    "next": "Siguiente",
     "title": "Mejoras Permanentes",
     "hint": "¡Mejora las estadísticas permanentes para ser más fuerte!",
     "infoText": "* Restablecer reembolsa el 100% del oro gastado",
@@ -321,6 +352,30 @@
     "dragon_scale_sword": {
       "name": "Espada Escama de Dragón",
       "description": "Hoja del Dragón Blanco con escamas de dragón, lanza proyectiles rastreadores"
+    },
+    "samadhi_fire": {
+      "name": "Fuego Samadhi",
+      "description": "El verdadero fuego Samadhi del Niño Rojo deja campos ardientes"
+    },
+    "golden_cymbals": {
+      "name": "Címbalos Dorados",
+      "description": "Los címbalos del Rey Ceja Amarilla se cierran, atrapando y aturdiendo demonios"
+    },
+    "spider_silk": {
+      "name": "Seda de Araña",
+      "description": "Telarañas de la Cueva de Seda que atrapan y ralentizan mucho a los enemigos"
+    },
+    "lotus_lantern": {
+      "name": "Linterna de Loto",
+      "description": "La linterna de Chenxiang, luz sagrada que salta entre enemigos"
+    },
+    "monkey_hairs": {
+      "name": "Clones de Pelo de Mono",
+      "description": "Arranca un pelo para invocar clones de mono que cazan enemigos"
+    },
+    "xiaotian_hound": {
+      "name": "Perro Xiaotian",
+      "description": "El perro celestial de Erlang Shen muerde automáticamente a enemigos cercanos"
     },
     "three_pointed_blade": {
       "name": "Hoja de Tres Puntas",

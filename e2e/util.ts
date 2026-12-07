@@ -34,7 +34,6 @@ export async function gotoHomePage(page: Page) {
 
   await page.goto(baseURL);
 
-  await page.waitForTimeout(1000);
 
   await expect(page.getByTestId("loading-overlay")).toBeHidden();
 

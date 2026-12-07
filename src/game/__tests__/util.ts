@@ -23,6 +23,7 @@ export const MOCK_SCENE: any = {
       setOrigin: vi.fn().mockReturnThis(),
       setDepth: vi.fn().mockReturnThis(),
       setAlpha: vi.fn().mockReturnThis(),
+      setDisplaySize: vi.fn().mockReturnThis(),
     }),
     rectangle: vi.fn().mockReturnValue({
       setScrollFactor: vi.fn().mockReturnThis(),
@@ -74,6 +75,10 @@ export const MOCK_SCENE: any = {
   },
   scale: {
     on: vi.fn(),
+    off: vi.fn(),
+  },
+  events: {
+    once: vi.fn(),
   },
   sys: {
     game: {

@@ -1,13 +1,18 @@
 import enUS from "../locales/en-US.json";
-import get from "lodash/get";
 
 type T = (key: string, options: any) => string;
 
 const t = (key: string, options: any): string => {
-  const template: string = get(enUS, key) || key;
+  const value = key
+    .split(".")
+    .reduce<unknown>(
+      (node, part) => (node as Record<string, unknown> | undefined)?.[part],
+      enUS,
+    );
+  const template = typeof value === "string" ? value : key;
 
-  return template.replace(/{{([^}]+)}}/g, (match, key) => {
-    return options[key] !== undefined ? options[key] : match;
+  return template.replace(/{([^}]+)}/g, (match, name) => {
+    return options?.[name] !== undefined ? options[name] : match;
   });
 };
 
@@ -24,6 +29,8 @@ const initReactI18next = {};
 const init = () => {};
 
 export const mockChangeLanguage = vi.fn();
+export const mockHasResourceBundle = vi.fn((..._args: unknown[]) => false);
+export const mockAddResourceBundle = vi.fn((..._args: unknown[]) => {});
 
 vi.mock("react-i18next", () => {
   return {
@@ -38,6 +45,8 @@ vi.mock("i18next", () => {
       t,
       use: () => ({ init }),
       changeLanguage: (...args: unknown[]) => mockChangeLanguage(...args),
+      hasResourceBundle: (...args: unknown[]) => mockHasResourceBundle(...args),
+      addResourceBundle: (...args: unknown[]) => mockAddResourceBundle(...args),
     },
   };
 });

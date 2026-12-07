@@ -155,6 +155,30 @@
       "name": "백룡마",
       "description": "용왕 삼태자의 화신, 신속한 천계의 신마"
     },
+    "nezha": {
+      "name": "나타",
+      "description": "삼단해회대신, 풍화륜을 타고 건곤권을 다룬다"
+    },
+    "silver_horn_king": {
+      "name": "은각대왕",
+      "description": "연화동의 둘째 대왕, 황금 밧줄로 적을 묶는다"
+    },
+    "golden_horn_king": {
+      "name": "금각대왕",
+      "description": "연화동의 대왕, 자금호로를 다룬다"
+    },
+    "guanyin": {
+      "name": "관음보살",
+      "description": "대자대비한 보살, 큰 행운과 옥정병을 지녔다"
+    },
+    "chenxiang": {
+      "name": "침향",
+      "description": "산을 갈라 어머니를 구한 소년 영웅, 보련등을 다룬다"
+    },
+    "six_eared_macaque": {
+      "name": "육이미후",
+      "description": "가짜 미후왕, 수많은 원숭이 분신을 부린다"
+    },
     "unlockCharacter": "캐릭터 해금",
     "locked": "잠금",
     "unlockCondition": "해금 조건",
@@ -163,6 +187,10 @@
     "title": "캐릭터"
   },
   "maps": {
+    "cleared": "클리어",
+    "firstClearReward": "첫 클리어 보상",
+    "clearReward": "클리어 보상",
+    "enemyStrength": "후반 적 체력",
     "chapter1": {
       "name": "챕터 1 - 늑대와 호랑이의 소굴",
       "description": "여정의 첫 걸음, 흑풍산의 시련"
@@ -199,6 +227,9 @@
     "chapter": "{value}챕터 클리어 "
   },
   "shop": {
+    "level": "레벨",
+    "effect": "현재 효과",
+    "next": "다음 레벨",
     "title": "영구 강화",
     "hint": "영구 스탯을 강화하여 더 강해지세요!",
     "infoText": "* 초기화 시 사용한 골드의 100% 환급",
@@ -321,6 +352,30 @@
     "dragon_scale_sword": {
       "name": "용린검",
       "description": "용의 비늘로 덮인 백룡의 검, 추적 탄환 발사"
+    },
+    "samadhi_fire": {
+      "name": "삼매진화",
+      "description": "홍해아의 삼매진화, 적 무리 속에 불타는 화염 지대를 남긴다"
+    },
+    "golden_cymbals": {
+      "name": "금요",
+      "description": "황미대왕의 금요, 닫히며 적을 가두고 기절시킨다"
+    },
+    "spider_silk": {
+      "name": "반사",
+      "description": "반사동의 거미줄, 적중 시 거미줄을 쳐 적을 크게 둔화시킨다"
+    },
+    "lotus_lantern": {
+      "name": "보련등",
+      "description": "침향의 보련등, 성스러운 빛이 적 사이를 연쇄한다"
+    },
+    "monkey_hairs": {
+      "name": "호모분신",
+      "description": "털 한 가닥을 뽑아 적을 추적하는 원숭이 분신을 소환한다"
+    },
+    "xiaotian_hound": {
+      "name": "효천견",
+      "description": "이랑신의 신견, 근처의 적을 자동으로 문다"
     },
     "three_pointed_blade": {
       "name": "삼지량인도",

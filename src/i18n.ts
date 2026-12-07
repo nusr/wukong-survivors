@@ -3,48 +3,59 @@ import { initReactI18next } from "react-i18next";
 import { useSettingStore } from "./store";
 import type { Language } from "./types";
 
-// Import translation files
-import zhCN from "./locales/zh-CN.json";
+// English is bundled as the fallback; other languages load on demand
 import enUS from "./locales/en-US.json";
-import jaJP from "./locales/ja-JP.json";
-import deDE from "./locales/de-DE.json";
-import esES from "./locales/es-ES.json";
-import frFR from "./locales/fr-FR.json";
-import koKR from "./locales/ko-KR.json";
-import ptBR from "./locales/pt-BR.json";
-import ruRU from "./locales/ru-RU.json";
-import zhTW from "./locales/zh-TW.json";
 
-const resources = {
-  "zh-CN": { translation: zhCN },
-  "en-US": { translation: enUS },
-  "ja-JP": { translation: jaJP },
-  "de-DE": { translation: deDE },
-  "es-ES": { translation: esES },
-  "fr-FR": { translation: frFR },
-  "ko-KR": { translation: koKR },
-  "pt-BR": { translation: ptBR },
-  "ru-RU": { translation: ruRU },
-  "zh-TW": { translation: zhTW },
+type Translation = typeof enUS;
+
+const DEFAULT_LANG: Language = "en-US";
+
+export const SupportLanguageCodes: Language[] = [
+  "zh-CN",
+  "en-US",
+  "ja-JP",
+  "de-DE",
+  "es-ES",
+  "fr-FR",
+  "ko-KR",
+  "pt-BR",
+  "ru-RU",
+  "zh-TW",
+];
+
+const localeLoaders = import.meta.glob<{ default: Translation }>([
+  "./locales/*.json",
+  "!./locales/en-US.json",
+]);
+
+/** Fetch the translation file for a language (the fallback is bundled) */
+export const loadTranslation = async (
+  lang: Language,
+): Promise<Translation | undefined> => {
+  if (lang === DEFAULT_LANG) return enUS;
+  const loader = localeLoaders[`./locales/${lang}.json`];
+  if (!loader) return undefined;
+  const module = await loader();
+  return module.default;
 };
 
-export const SupportLanguageCodes = Object.keys(resources) as Language[];
-
 function I18nConfig() {
-  const defaultLang = "en-US";
+  const defaultLang = DEFAULT_LANG;
 
   let currentLanguage: Language = defaultLang;
   let initialized = false;
+  let changeQueue: Promise<void> = Promise.resolve();
 
   const getSelectedLang = (lang = "") => {
-    const selectedLang: any =
+    const selectedLang =
       lang ||
       useSettingStore.getState().language ||
       navigator.language ||
       defaultLang;
 
-    if (SupportLanguageCodes.includes(selectedLang)) {
-      return selectedLang;
+    const exactLang = SupportLanguageCodes.find((item) => item === selectedLang);
+    if (exactLang) {
+      return exactLang;
     }
 
     const findLang = SupportLanguageCodes.find((item) =>
@@ -56,9 +67,15 @@ function I18nConfig() {
   };
 
   const initialize = async (lang = "") => {
-    initialized = true;
-
     currentLanguage = getSelectedLang(lang);
+
+    const resources: Partial<Record<Language, { translation: Translation }>> = {
+      [defaultLang]: { translation: enUS },
+    };
+    const selected = await loadTranslation(currentLanguage);
+    if (selected) {
+      resources[currentLanguage] = { translation: selected };
+    }
 
     await i18n.use(initReactI18next).init({
       lng: currentLanguage,
@@ -75,21 +92,39 @@ function I18nConfig() {
       },
     });
 
+    initialized = true;
     return currentLanguage;
   };
 
   return {
-    changeLanguage: async (lang?: Language) => {
-      if (!initialized) {
-        await initialize(lang);
-      } else if (lang && lang !== currentLanguage) {
-        currentLanguage = getSelectedLang(lang);
-        await i18n.changeLanguage(currentLanguage);
-      }
+    changeLanguage: (lang?: Language) => {
+      const request = changeQueue.then(async () => {
+        if (!initialized) {
+          await initialize(lang);
+        } else if (lang) {
+          const nextLanguage = getSelectedLang(lang);
+          if (nextLanguage !== currentLanguage) {
+            if (!i18n.hasResourceBundle(nextLanguage, "translation")) {
+              const translation = await loadTranslation(nextLanguage);
+              if (!translation) {
+                throw new Error(`Missing translation for ${nextLanguage}`);
+              }
+              i18n.addResourceBundle(nextLanguage, "translation", translation);
+            }
+            await i18n.changeLanguage(nextLanguage);
+            currentLanguage = nextLanguage;
+          }
+        }
 
-      useSettingStore.getState().setLanguage(currentLanguage);
+        useSettingStore.getState().setLanguage(currentLanguage);
+        return currentLanguage;
+      });
+      changeQueue = request.then(
+        () => undefined,
+        () => undefined,
+      );
 
-      return currentLanguage;
+      return request;
     },
     t: i18n.t,
     get language(): Language {

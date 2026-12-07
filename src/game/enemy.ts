@@ -1,9 +1,15 @@
 import Phaser from "phaser";
 import { scaleManager } from "./ScaleManager";
-import { ENEMIES_DATA, ENEMY_SIZE } from "../constant";
+import {
+  ENEMIES_DATA,
+  ENEMY_SIZE,
+  getChapterScaling,
+  type ChapterScaling,
+} from "../constant";
 import type { EnemyType } from "../types";
 import type { GameScene } from "./GameScene";
 import type { Position } from "./player";
+import { SpritePool } from "./SpritePool";
 
 /**
  * Enemy class represents hostile entities in the game that target the player
@@ -19,6 +25,13 @@ export class Enemy {
   public goldValue: number;
   public isDead: boolean;
   private scene: GameScene;
+  private baseSpeed: number;
+  private slowFactor = 1;
+  private slowUntil = 0;
+  private knockbackUntil = 0;
+  private flashTimer?: Phaser.Time.TimerEvent;
+  private pool?: SpritePool;
+  private released = false;
 
   /**
    * Create a new enemy instance
@@ -26,9 +39,22 @@ export class Enemy {
    * @param x Initial x position
    * @param y Initial y position
    * @param enemyType Type of enemy to create
+   * @param scaling Chapter difficulty multipliers for health and damage
+   * @param pool Optional sprite pool to recycle the sprite through
    */
-  constructor(scene: GameScene, x: number, y: number, enemyType: EnemyType) {
+  constructor(
+    scene: GameScene,
+    x: number,
+    y: number,
+    enemyType: EnemyType,
+    scaling: Pick<ChapterScaling, "health" | "damage"> = {
+      health: 1,
+      damage: 1,
+    },
+    pool?: SpritePool,
+  ) {
     this.scene = scene;
+    this.pool = pool;
     this.type = enemyType;
     this.isDead = false;
 
@@ -36,15 +62,22 @@ export class Enemy {
     const enemyData = ENEMIES_DATA[enemyType];
 
     // Initialize properties from enemy data
-    this.maxHealth = enemyData.health;
+    this.maxHealth = Math.round(enemyData.health * scaling.health);
     this.health = this.maxHealth;
     this.speed = enemyData.speed;
-    this.damage = enemyData.damage;
+    this.baseSpeed = enemyData.speed;
+    this.damage = Math.round(enemyData.damage * scaling.damage);
     this.expValue = enemyData.xpValue;
     this.goldValue = enemyData.goldValue;
 
-    // Create enemy sprite with loaded texture
-    this.sprite = scene.physics.add.sprite(x, y, enemyType);
+    // Create (or recycle) the enemy sprite with loaded texture
+    if (pool) {
+      this.sprite = pool.acquire(x, y, enemyType);
+      // A recycled sprite may still be in the white hit-flash tint mode
+      this.sprite.setTintMode?.(Phaser.TintModes?.MULTIPLY ?? 0);
+    } else {
+      this.sprite = scene.physics.add.sprite(x, y, enemyType);
+    }
 
     // Set display size based on enemy rank with responsive scaling
     const baseSize = ENEMY_SIZE[enemyData.rank];
@@ -61,6 +94,17 @@ export class Enemy {
    */
   public update(playerPos: Position): void {
     if (this.isDead) return;
+
+    const now = this.now();
+
+    // Let knockback / pull effects play out before resuming the chase
+    if (now < this.knockbackUntil) return;
+
+    if (this.slowFactor !== 1 && now >= this.slowUntil) {
+      this.slowFactor = 1;
+      this.speed = this.baseSpeed;
+      this.sprite.clearTint();
+    }
 
     // Calculate direction vector towards player
     const dx = playerPos.x - this.sprite.x;
@@ -87,13 +131,7 @@ export class Enemy {
     // Reduce health
     this.health -= damage;
 
-    // Apply hit visual feedback
-    this.sprite.setTint(0xffffff);
-    this.scene.time.delayedCall(50, () => {
-      if (!this.isDead) {
-        this.sprite.clearTint();
-      }
-    });
+    this.flashHit();
 
     // Check if enemy was killed
     if (this.health <= 0) {
@@ -109,9 +147,63 @@ export class Enemy {
    * @param y Y component of velocity
    */
   public setVelocity(x: number, y: number): void {
+    if (this.isDead) return;
     if (this.sprite.body && "setVelocity" in this.sprite.body) {
       this.sprite.body.setVelocity(x, y);
     }
+  }
+
+  /**
+   * Push the enemy with a velocity that is not overridden by its chase AI
+   * until the duration elapses.
+   */
+  public knockback(vx: number, vy: number, duration = 250): void {
+    if (this.isDead) return;
+    this.setVelocity(vx, vy);
+    this.knockbackUntil = Math.max(this.knockbackUntil, this.now() + duration);
+  }
+
+  /**
+   * Slow the enemy. The strongest active slow wins and slows never stack
+   * into a permanent speed loss.
+   * @param factor Speed multiplier (0 = frozen, 1 = no slow)
+   */
+  public applySlow(factor: number, duration: number): void {
+    if (this.isDead) return;
+    const now = this.now();
+    const clamped = Phaser.Math.Clamp(factor, 0, 1);
+    if (now >= this.slowUntil || clamped <= this.slowFactor) {
+      this.slowFactor = clamped;
+    }
+    this.slowUntil = Math.max(this.slowUntil, now + duration);
+    this.speed = this.baseSpeed * this.slowFactor;
+    if (this.slowFactor < 1 && !this.isDead) {
+      this.sprite.setTint(0x88ccff);
+    }
+  }
+
+  public get isSlowed(): boolean {
+    return this.slowFactor < 1 && this.now() < this.slowUntil;
+  }
+
+  private now(): number {
+    return this.scene.time?.now ?? 0;
+  }
+
+  private flashHit(): void {
+    const sprite = this.sprite;
+    sprite.setTintMode?.(Phaser.TintModes?.FILL ?? 1);
+    sprite.setTint(0xffffff);
+    this.flashTimer?.remove();
+    this.flashTimer = this.scene.time.delayedCall(60, () => {
+      if (this.isDead) return;
+      sprite.setTintMode?.(Phaser.TintModes?.MULTIPLY ?? 0);
+      if (this.isSlowed) {
+        sprite.setTint(0x88ccff);
+      } else {
+        sprite.clearTint();
+      }
+    });
   }
 
   /**
@@ -120,19 +212,35 @@ export class Enemy {
   private handleDeath(): void {
     if (this.isDead) return;
     this.isDead = true;
+    this.flashTimer?.remove();
 
     // Spawn experience points at enemy position
     this.scene.spawnExperience(this.sprite.x, this.sprite.y, this.expValue);
+    this.scene.onEnemyKilled(this);
 
-    // Clean up sprite
-    this.sprite.destroy();
+    this.releaseSprite();
+  }
+
+  /**
+   * Return the sprite to the pool (or destroy it when not pooled). Safe to
+   * call more than once so a recycled sprite is never released twice.
+   */
+  private releaseSprite(): void {
+    if (this.released) return;
+    this.released = true;
+    if (this.pool) {
+      this.pool.release(this.sprite);
+    } else {
+      this.sprite?.destroy();
+    }
   }
 
   /**
    * Explicitly destroy the enemy
    */
   public destroy(): void {
-    this.sprite?.destroy();
+    this.flashTimer?.remove();
+    this.releaseSprite();
   }
 }
 
@@ -151,13 +259,23 @@ export class EnemySpawner {
   private availableEnemies: EnemyType[];
   private minSpawnDistance: number;
   private maxSpawnDistance: number;
+  private difficulty: number;
+  private rampInterval: number;
+  private pool: SpritePool;
+  private minions: EnemyType[];
+  private elites: EnemyType[];
 
   /**
    * Create a new enemy spawner
    * @param scene Game scene reference
    * @param availableEnemies Array of enemy types that can be spawned
+   * @param difficulty Chapter difficulty (1-6)
    */
-  constructor(scene: GameScene, availableEnemies: EnemyType[]) {
+  constructor(
+    scene: GameScene,
+    availableEnemies: EnemyType[],
+    difficulty: number = 1,
+  ) {
     this.scene = scene;
     this.enemies = [];
     this.spawnTimer = 0;
@@ -166,8 +284,21 @@ export class EnemySpawner {
     this.enemiesPerWave = 2; // Start with 2 enemies per wave
     this.maxEnemiesOnScreen = 100; // Max enemies on screen at once
     this.difficultyTimer = 0;
+    this.difficulty = difficulty;
+    // 60 ramps per run: every 30s for the default 30-minute chapter
+    this.rampInterval = Math.max(
+      1000,
+      (scene.getRunDuration?.() ?? 1800) * (1000 / 60),
+    );
+    this.pool = new SpritePool(scene);
     this.availableEnemies =
       availableEnemies.length > 0 ? availableEnemies : ["wolf_minion"];
+    this.minions = this.availableEnemies.filter(
+      (type) => ENEMIES_DATA[type].rank === "minion",
+    );
+    this.elites = this.availableEnemies.filter(
+      (type) => ENEMIES_DATA[type].rank === "elite",
+    );
 
     // Spawn distance from player (just outside visible screen)
     this.minSpawnDistance = 500; // Minimum spawn distance
@@ -181,15 +312,14 @@ export class EnemySpawner {
    * @param playerPos Current player position
    */
   public update(_time: number, delta: number, playerPos: Position): void {
-    // Update all active enemies
-    this.enemies.forEach((enemy) => {
-      if (!enemy.isDead) {
-        enemy.update(playerPos);
-      }
-    });
-
-    // Clean up dead enemies to free resources
-    this.enemies = this.enemies.filter((enemy) => !enemy.isDead);
+    // Drop dead enemies (in place) and update the living ones
+    let alive = 0;
+    for (const enemy of this.enemies) {
+      if (enemy.isDead) continue;
+      enemy.update(playerPos);
+      this.enemies[alive++] = enemy;
+    }
+    this.enemies.length = alive;
 
     // Handle enemy spawning if below max limit
     if (this.enemies.length < this.maxEnemiesOnScreen) {
@@ -202,8 +332,7 @@ export class EnemySpawner {
 
     // Increase difficulty over time (Vampire Survivors style)
     this.difficultyTimer += delta;
-    if (this.difficultyTimer >= 30000) {
-      // Every 30 seconds
+    if (this.difficultyTimer >= this.rampInterval) {
       this.difficultyTimer = 0;
       this.increaseDifficulty();
     }
@@ -228,13 +357,11 @@ export class EnemySpawner {
    * @param playerPos Current player position
    */
   private spawnWave(playerPos: Position): void {
-    // Calculate actual spawn count based on game time (scales with minutes played)
-    const timeBasedMultiplier =
-      1 + Math.floor(this.scene.getPlayTime() / 60000); // +1 per minute
+    const { waveSize } = this.getScaling();
 
     // Ensure we don't exceed max enemies on screen
     const spawnCount = Math.min(
-      this.enemiesPerWave * timeBasedMultiplier,
+      this.enemiesPerWave * waveSize,
       this.maxEnemiesOnScreen - this.enemies.length,
     );
 
@@ -265,7 +392,14 @@ export class EnemySpawner {
     const enemyType = this.selectEnemyType();
 
     // Create and add enemy
-    const enemy = new Enemy(this.scene, x, y, enemyType);
+    const enemy = new Enemy(
+      this.scene,
+      x,
+      y,
+      enemyType,
+      this.getScaling(),
+      this.pool,
+    );
     this.enemies.push(enemy);
   }
 
@@ -274,16 +408,9 @@ export class EnemySpawner {
    * @returns EnemyType to spawn
    */
   private selectEnemyType(): EnemyType {
-    // Increase elite spawn chance as game progresses (capped at 30%)
-    const eliteChance = Math.min(0.3, this.scene.getPlayTime() / 300000);
+    const { eliteChance } = this.getScaling();
 
-    // Filter enemies by rank for balanced spawning
-    const minions = this.availableEnemies.filter(
-      (type) => ENEMIES_DATA[type].rank === "minion",
-    );
-    const elites = this.availableEnemies.filter(
-      (type) => ENEMIES_DATA[type].rank === "elite",
-    );
+    const { minions, elites } = this;
 
     // Decide whether to spawn elite or minion
     const spawnElite = elites.length > 0 && Math.random() < eliteChance;
@@ -297,6 +424,13 @@ export class EnemySpawner {
 
     // Randomly select from the determined pool
     return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  private getScaling(): ChapterScaling {
+    return getChapterScaling(
+      this.difficulty,
+      this.scene.getRunProgress?.() ?? 0,
+    );
   }
 
   /**
@@ -315,5 +449,6 @@ export class EnemySpawner {
     this.enemies.forEach((enemy) => enemy.destroy());
     // Clear the enemy array
     this.enemies = [];
+    this.pool.clear();
   }
 }

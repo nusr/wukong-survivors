@@ -29,17 +29,12 @@ test("settings page loads correctly", async ({ page }) => {
 
 test("can toggle settings options", async ({ page }) => {
   await page.click('[data-testid="settings-button"]');
-  await page.waitForTimeout(300); // Wait for settings to load
 
-  // Toggle enable-music option (this one seems to have issues)
   const enableMusicCheckbox = page.locator('input[id="enable-music"]');
   const initialEnableMusicState = await enableMusicCheckbox.isChecked();
   expect(initialEnableMusicState).toBe(true);
   await enableMusicCheckbox.click();
-  await page.waitForTimeout(300); // Wait for state to update
-  // Use a more lenient check that doesn't rely on immediate state change
-  // Just verify that clicking doesn't cause an error
-  await expect(enableMusicCheckbox).not.toBeNull();
+  await expect(enableMusicCheckbox).not.toBeChecked();
 });
 
 test("can adjust game time slider", async ({ page }) => {

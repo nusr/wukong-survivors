@@ -1,18 +1,25 @@
-<svg width="32" height="32" xmlns="http://www.w3.org/2000/svg">
-  <!-- Thunder Chisel - 雷公凿 -->
-  <!-- Drum body -->
-  <rect x="10" y="12" width="12" height="8" fill="#8B4513"/>
-  <ellipse cx="16" cy="12" rx="6" ry="2" fill="#654321"/>
-  <ellipse cx="16" cy="20" rx="6" ry="2" fill="#654321"/>
-  <!-- Drum skin -->
-  <ellipse cx="16" cy="16" rx="5" ry="6" fill="#DEB887"/>
-  <ellipse cx="16" cy="16" rx="4" ry="5" fill="#F5DEB3"/>
-  <!-- Handles -->
-  <rect x="8" y="15" width="2" height="2" fill="#DAA520"/>
-  <rect x="22" y="15" width="2" height="2" fill="#DAA520"/>
-  <!-- Lightning bolts -->
-  <polygon points="16,6 14,10 15,10 13,14 18,11 16,11 18,7" fill="#FFD700" opacity="0.8"/>
-  <polygon points="14,22 16,26 15,26 17,30 12,27 14,27 12,23" fill="#FFD700" opacity="0.8"/>
-  <!-- Thunder effect -->
-  <circle cx="16" cy="16" r="10" stroke="#4169E1" stroke-width="1" fill="none" opacity="0.4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 雷公凿 / 雷鼓: a thunder drum crackling with lightning -->
+  <defs>
+    <radialGradient id="skin" cx="0.45" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#fff7e0"/>
+      <stop offset="1" stop-color="#d9b98a"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop offset="0.55" stop-color="#9fd3ff" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#9fd3ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="url(#glow)"/>
+  <circle cx="32" cy="32" r="22" fill="#b3261e" stroke="#5e0d0a" stroke-width="2"/>
+  <circle cx="32" cy="32" r="17" fill="url(#skin)" stroke="#7a4d00" stroke-width="1.5"/>
+  <g fill="#ffd23f">
+    <circle cx="32" cy="12" r="1.8"/><circle cx="32" cy="52" r="1.8"/>
+    <circle cx="12" cy="32" r="1.8"/><circle cx="52" cy="32" r="1.8"/>
+    <circle cx="18" cy="18" r="1.8"/><circle cx="46" cy="46" r="1.8"/>
+    <circle cx="46" cy="18" r="1.8"/><circle cx="18" cy="46" r="1.8"/>
+  </g>
+  <path d="M35 19 L26 33 L32 33 L28 45 L39 29 L33 29 Z" fill="#ffd400" stroke="#8a5a00" stroke-width="1"/>
+  <path d="M6 12 l5 4 -3 1 5 5" stroke="#e8f6ff" stroke-width="1.5" fill="none"/>
+  <path d="M58 52 l-5 -4 3 -1 -5 -5" stroke="#e8f6ff" stroke-width="1.5" fill="none"/>
 </svg>

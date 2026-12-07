@@ -1,6 +1,12 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { useSaveStore } from "../save";
-import { DEFAULT_SAVE, PERMANENT_UPGRADES } from "../../constant";
+import { useSaveStore, migrateSave } from "../save";
+import { useAppStore } from "../app";
+import {
+  DEFAULT_SAVE,
+  PERMANENT_UPGRADES,
+  getChapterClearReward,
+  getChapterScaling,
+} from "../../constant";
 
 describe("SaveStore", () => {
   beforeEach(() => {
@@ -230,6 +236,100 @@ describe("SaveStore", () => {
       // Create new instance to test persistence
       const newState = useSaveStore.getState();
       expect(newState.totalGold).toBe(500);
+    });
+  });
+
+  describe("Gold accounting", () => {
+    it("should keep lifetime gold when spending in the shop", () => {
+      useSaveStore.getState().addGold(5000);
+      useSaveStore.getState().upgradePermanent("attack");
+
+      const state = useSaveStore.getState();
+      expect(state.totalGold).toBeLessThan(5000);
+      expect(state.lifetimeGold).toBe(5000);
+    });
+
+    it("should not re-lock gold characters after spending gold", () => {
+      useSaveStore.getState().addGold(3000);
+      useSaveStore.getState().upgradePermanent("attack");
+      useAppStore.getState().checkUnlocks();
+
+      expect(useAppStore.getState().unlockedCharacterIds).toContain(
+        "golden_horn_king",
+      );
+    });
+
+    it("should refund exactly the gold that was spent", () => {
+      useSaveStore.getState().addGold(10000);
+      useSaveStore.getState().upgradePermanent("attack");
+      useSaveStore.getState().upgradePermanent("critRate");
+      const { spentGold } = useSaveStore.getState();
+
+      const refund = useSaveStore.getState().resetPermanentUpgrades();
+
+      expect(refund).toBe(spentGold);
+      expect(useSaveStore.getState().totalGold).toBe(10000);
+      expect(useSaveStore.getState().spentGold).toBe(0);
+    });
+
+    it("should price later levels higher and differ per upgrade", () => {
+      const attack = PERMANENT_UPGRADES.find((u) => u.id === "attack")!;
+      const magnet = PERMANENT_UPGRADES.find((u) => u.id === "magnetBonus")!;
+
+      expect(attack.cost(5)).toBeGreaterThan(attack.cost(4));
+      expect(attack.cost(0)).toBeGreaterThan(magnet.cost(0));
+    });
+  });
+
+  describe("Save migration", () => {
+    it("should reconstruct spent and lifetime gold for old saves", () => {
+      const old = {
+        ...DEFAULT_SAVE,
+        totalGold: 50,
+        attack: 2,
+        spentGold: undefined,
+        lifetimeGold: undefined,
+      } as any;
+
+      const migrated = migrateSave(old);
+
+      // Legacy prices: 100 + 200
+      expect(migrated.spentGold).toBe(300);
+      expect(migrated.lifetimeGold).toBe(350);
+    });
+
+    it("should leave up-to-date saves untouched", () => {
+      const save = {
+        ...DEFAULT_SAVE,
+        totalGold: 10,
+        attack: 1,
+        spentGold: 150,
+        lifetimeGold: 900,
+      };
+
+      expect(migrateSave(save)).toEqual(save);
+    });
+  });
+
+  describe("Chapter balance", () => {
+    it("should get harder with difficulty and run progress", () => {
+      const start = getChapterScaling(3, 0);
+      const end = getChapterScaling(3, 1);
+      const hardEnd = getChapterScaling(6, 1);
+
+      expect(start.health).toBe(1);
+      expect(end.health).toBeGreaterThan(start.health);
+      expect(hardEnd.health).toBeGreaterThan(end.health);
+      expect(hardEnd.eliteChance).toBeLessThanOrEqual(0.3);
+    });
+
+    it("should reward first clears more than repeat clears", () => {
+      expect(getChapterClearReward(2, true)).toBeGreaterThan(
+        getChapterClearReward(2, false),
+      );
+      expect(getChapterClearReward(6, true)).toBeGreaterThan(
+        getChapterClearReward(1, true),
+      );
     });
   });
 });

@@ -4,7 +4,7 @@
  */
 
 import { START_Z_INDEX } from "../constant";
-import throttle from "lodash/throttle";
+import { throttle } from "../util/throttle";
 
 export interface ScaleConfig {
   // Base design dimensions (reference screen size)
@@ -47,8 +47,12 @@ class ScaleManagerClass {
     });
   }
 
+  /**
+   * Monotonically increasing depth so every new overlay renders above the
+   * previous ones (wrapping around would put later layers underneath).
+   */
   getZIndex() {
-    this.zIndex = (this.zIndex + 1) % 100;
+    this.zIndex += 1;
     return this.zIndex;
   }
 

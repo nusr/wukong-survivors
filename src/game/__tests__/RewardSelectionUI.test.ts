@@ -120,7 +120,7 @@ describe("RewardSelectionUI", () => {
     expect(rewardUI.isVisible()).toBe(false);
   });
 
-  it("should select option and resume game", () => {
+  it("lets the scene decide whether to resume after selection", () => {
     const mockOption = {
       type: "weapon",
       data: {
@@ -146,7 +146,7 @@ describe("RewardSelectionUI", () => {
     (rewardUI as any).selectOption(mockOption);
 
     expect(mockOnSelect).toHaveBeenCalledWith(mockOption);
-    expect(mockScene.physics.resume).toHaveBeenCalled();
+    expect(mockScene.physics.resume).not.toHaveBeenCalled();
   });
 
   it("should generate options with mixed weapons and elixirs", () => {

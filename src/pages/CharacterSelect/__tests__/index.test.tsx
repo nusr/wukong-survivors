@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import CharacterSelect from "../index";
 import { CHARACTERS_DATA } from "../../../constant/characters";
 import { useSaveStore, useAppStore } from "../../../store";
@@ -55,6 +56,19 @@ describe("CharacterSelect Component", () => {
     expect(useAppStore.getState().selectedCharacterId).toBe("erlang_shen");
   });
 
+  it("supports keyboard selection and exposes selected and locked states", async () => {
+    const user = userEvent.setup();
+    render(<CharacterSelect onConfirm={() => {}} onBack={() => {}} />);
+    const card = screen.getByTestId("character-card-erlang_shen");
+    const locked = screen.getByTestId("character-card-lingxuzi");
+    expect(card).toHaveAttribute("aria-pressed", "false");
+    expect(locked).toHaveAttribute("aria-disabled", "true");
+    card.focus();
+    await user.keyboard("{Enter}");
+    expect(card).toHaveAttribute("aria-pressed", "true");
+    expect(useAppStore.getState().selectedCharacterId).toBe("erlang_shen");
+  });
+
   it("should not call selectCharacter when a locked character is clicked", async () => {
     render(<CharacterSelect onConfirm={() => {}} onBack={() => {}} />);
 
@@ -92,6 +106,7 @@ describe("CharacterSelect Component", () => {
     const detailsContainer = screen.getByTestId("character-details");
     expect(detailsContainer).toBeInTheDocument();
     expect(detailsContainer.textContent).not.toBe("");
+    expect(detailsContainer).toHaveTextContent("Max Health");
   });
 
   it("should apply selected class to currently selected character", () => {

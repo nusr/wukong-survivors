@@ -163,6 +163,12 @@ const phaser = {
   Geom: {
     Circle,
   },
+  Scenes: {
+    Events: {
+      SHUTDOWN: "shutdown",
+      DESTROY: "destroy",
+    },
+  },
 };
 
 vi.mock("phaser", () => {

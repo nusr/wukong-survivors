@@ -152,18 +152,17 @@ describe("ScaleManager", () => {
       const z2 = scaleManager.getZIndex();
       const z3 = scaleManager.getZIndex();
 
-      expect(z2).toBe((z1 + 1) % 100);
-      expect(z3).toBe((z2 + 1) % 100);
+      expect(z2).toBe(z1 + 1);
+      expect(z3).toBe(z2 + 1);
     });
 
-    it("should wrap z-index at 100", () => {
-      // Get z-index multiple times to force wrap
-      for (let i = 0; i < 102; i++) {
-        scaleManager.getZIndex();
+    it("should never wrap so later layers stay on top", () => {
+      let previous = scaleManager.getZIndex();
+      for (let i = 0; i < 150; i++) {
+        const next = scaleManager.getZIndex();
+        expect(next).toBeGreaterThan(previous);
+        previous = next;
       }
-
-      const zIndex = scaleManager.getZIndex();
-      expect(zIndex).toBeLessThan(100);
     });
   });
 

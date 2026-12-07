@@ -223,7 +223,7 @@ export const CHARACTERS_DATA: Record<CharacterType, CharacterData> = {
       baseArmor: 10,
       baseLuck: 12,
     },
-    startingWeapon: "violet_bell",
+    startingWeapon: "golden_cymbals",
     color: "#F4A460",
   },
 
@@ -292,7 +292,7 @@ export const CHARACTERS_DATA: Record<CharacterType, CharacterData> = {
       baseArmor: 7,
       baseLuck: 15,
     },
-    startingWeapon: "ice_needle",
+    startingWeapon: "spider_silk",
     color: "#800080",
   },
 
@@ -378,7 +378,7 @@ export const CHARACTERS_DATA: Record<CharacterType, CharacterData> = {
       baseArmor: 6,
       baseLuck: 8,
     },
-    startingWeapon: "wind_fire_wheels",
+    startingWeapon: "samadhi_fire",
     color: "#DC143C",
   },
 
@@ -430,7 +430,7 @@ export const CHARACTERS_DATA: Record<CharacterType, CharacterData> = {
       baseArmor: 12,
       baseLuck: 8,
     },
-    startingWeapon: "twin_blades",
+    startingWeapon: "three_pointed_blade",
     color: "#4169E1",
   },
 
@@ -483,6 +483,109 @@ export const CHARACTERS_DATA: Record<CharacterType, CharacterData> = {
     },
     startingWeapon: "ruyi_staff",
     color: "#A9A9A9",
+  },
+
+  // ===== Mythic Heroes =====
+  nezha: {
+    id: "nezha",
+    name: "哪吒",
+    rank: "lord",
+
+    unlockCondition: { type: "kills", value: 2000 },
+    stats: {
+      baseHealth: 105,
+      baseSpeed: 170,
+      baseDamage: 20,
+      baseArmor: 6,
+      baseLuck: 10,
+    },
+    startingWeapon: "heaven_earth_circle",
+    color: "#FF4500",
+  },
+
+  silver_horn_king: {
+    id: "silver_horn_king",
+    name: "银角大王",
+    rank: "lord",
+
+    unlockCondition: { type: "kills", value: 4000 },
+    stats: {
+      baseHealth: 130,
+      baseSpeed: 140,
+      baseDamage: 19,
+      baseArmor: 9,
+      baseLuck: 9,
+    },
+    startingWeapon: "golden_rope_immortal",
+    color: "#C0C0C0",
+  },
+
+  golden_horn_king: {
+    id: "golden_horn_king",
+    name: "金角大王",
+    rank: "king",
+
+    unlockCondition: { type: "gold", value: 3000 },
+    stats: {
+      baseHealth: 150,
+      baseSpeed: 130,
+      baseDamage: 22,
+      baseArmor: 11,
+      baseLuck: 9,
+    },
+    startingWeapon: "purple_gold_gourd",
+    color: "#DAA520",
+  },
+
+  guanyin: {
+    id: "guanyin",
+    name: "观音菩萨",
+    rank: "king",
+
+    unlockCondition: { type: "gold", value: 8000 },
+    stats: {
+      baseHealth: 140,
+      baseSpeed: 140,
+      baseDamage: 18,
+      baseArmor: 10,
+      baseLuck: 30,
+    },
+    startingWeapon: "jade_purity_bottle",
+    color: "#E0FFFF",
+  },
+
+  chenxiang: {
+    id: "chenxiang",
+    name: "沉香",
+    rank: "lord",
+
+    unlockCondition: { type: "time", value: 900 },
+    stats: {
+      baseHealth: 115,
+      baseSpeed: 155,
+      baseDamage: 21,
+      baseArmor: 7,
+      baseLuck: 14,
+    },
+    startingWeapon: "lotus_lantern",
+    color: "#FFB6C1",
+  },
+
+  six_eared_macaque: {
+    id: "six_eared_macaque",
+    name: "六耳猕猴",
+    rank: "boss",
+
+    unlockCondition: { type: "time", value: 1500 },
+    stats: {
+      baseHealth: 240,
+      baseSpeed: 160,
+      baseDamage: 30,
+      baseArmor: 12,
+      baseLuck: 10,
+    },
+    startingWeapon: "monkey_hairs",
+    color: "#696969",
   },
 } as const;
 

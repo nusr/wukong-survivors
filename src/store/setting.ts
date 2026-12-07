@@ -4,7 +4,6 @@ import { DEFAULT_GAME_TIME, MAPS } from "../constant";
 import type { Language } from "../types";
 import { useShallow } from "zustand/react/shallow";
 import { useSaveStore } from "./save";
-import Phaser from "phaser";
 
 export type SettingState = {
   language?: Language;
@@ -59,7 +58,7 @@ export const useSettingStore = create<SettingStore>()(
         }
       },
       setMusicVolume(volume) {
-        const t = Phaser.Math.Clamp(volume, 0, 1);
+        const t = Math.min(Math.max(volume, 0), 1);
         set({ musicVolume: t });
       },
       setMusicEnabled(enabled) {

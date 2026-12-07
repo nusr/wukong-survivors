@@ -393,9 +393,6 @@ export class RewardSelectionUI {
         this.hide();
 
         this.onSelectCallback?.(option);
-
-        // Resume game
-        this.scene.physics.resume();
       },
     });
   }

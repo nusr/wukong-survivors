@@ -287,7 +287,7 @@ describe("Player", () => {
       undefined,
     );
 
-    const expectedSpeed = -player.speed * 0.707;
+    const expectedSpeed = -player.speed * Math.SQRT1_2;
     expect(mockSetVelocity).toHaveBeenCalledWith(expectedSpeed, expectedSpeed);
   });
 
@@ -337,18 +337,21 @@ describe("Player", () => {
   it("should add experience with bonus", () => {
     player.experience = 0;
     player.expBonus = 0.5; // 50% bonus
-
-    // Override levelUp to prevent it from being called
-    const mockLevelUp = vi
-      .spyOn(player as any, "levelUp")
-      .mockImplementation(() => {});
+    player.experienceToNextLevel = 100;
 
     player.addExperience(10);
 
     // Check the actual exp calculation - it should be 10 * 1.5 = 15
     expect(player.experience).toBe(15);
 
-    mockLevelUp.mockRestore();
+  });
+
+  it("should apply every level earned from a large experience gain", () => {
+    player.addExperience(50);
+
+    expect(player.level).toBe(4);
+    expect(player.experience).toBe(3);
+    expect(mockScene.showLevelUpMenu).toHaveBeenCalledTimes(3);
   });
 
   it("should level up when enough experience is gained", () => {

@@ -1,9 +1,30 @@
-<svg width="32" height="32" xmlns="http://www.w3.org/2000/svg">
-  <!-- Golden Staff projectile - 金箍棒 -->
-  <rect x="14" y="2" width="4" height="28" fill="#FFD700"/>
-  <rect x="12" y="0" width="8" height="4" fill="#B8860B"/>
-  <rect x="12" y="28" width="8" height="4" fill="#B8860B"/>
-  <!-- Glow effect -->
-  <rect x="10" y="4" width="2" height="24" fill="#FFED4E" opacity="0.5"/>
-  <rect x="20" y="4" width="2" height="24" fill="#FFED4E" opacity="0.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 金箍棒: red-lacquered iron staff with golden hoops at both ends -->
+  <defs>
+    <linearGradient id="shaft" x1="0" x2="1">
+      <stop offset="0" stop-color="#5e0b0b"/>
+      <stop offset="0.45" stop-color="#d42a1f"/>
+      <stop offset="0.6" stop-color="#ff7a5c"/>
+      <stop offset="1" stop-color="#5e0b0b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" x2="1">
+      <stop offset="0" stop-color="#7a4d00"/>
+      <stop offset="0.45" stop-color="#ffd23f"/>
+      <stop offset="0.6" stop-color="#fff4b8"/>
+      <stop offset="1" stop-color="#7a4d00"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ffe066" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ffe066" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="32" rx="13" ry="31" fill="url(#glow)"/>
+  <rect x="27" y="12" width="10" height="40" fill="url(#shaft)"/>
+  <rect x="25.5" y="3" width="13" height="11" rx="2" fill="url(#gold)"/>
+  <rect x="25.5" y="50" width="13" height="11" rx="2" fill="url(#gold)"/>
+  <rect x="25.5" y="6" width="13" height="1.2" fill="#8a5a00"/>
+  <rect x="25.5" y="10" width="13" height="1.2" fill="#8a5a00"/>
+  <rect x="25.5" y="53" width="13" height="1.2" fill="#8a5a00"/>
+  <rect x="25.5" y="57" width="13" height="1.2" fill="#8a5a00"/>
+  <path d="M31 18 q2 3 0 6 q-2 3 0 6 q2 3 0 6 q-2 3 0 6" stroke="#ffcf66" stroke-width="0.8" fill="none" opacity="0.7"/>
 </svg>

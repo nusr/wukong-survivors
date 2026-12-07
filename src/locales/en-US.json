@@ -155,6 +155,30 @@
       "name": "White Dragon Horse",
       "description": "Dragon Prince in horse form, swift celestial steed"
     },
+    "nezha": {
+      "name": "Nezha",
+      "description": "Third Lotus Prince, swift warrior with the Universe Ring"
+    },
+    "silver_horn_king": {
+      "name": "Silver Horn King",
+      "description": "Lotus Cave demon, binds foes with the Golden Rope"
+    },
+    "golden_horn_king": {
+      "name": "Golden Horn King",
+      "description": "Lotus Cave demon king wielding the Purple Gold Gourd"
+    },
+    "guanyin": {
+      "name": "Guanyin",
+      "description": "Bodhisattva of Mercy, blessed with great fortune and the Jade Purity Bottle"
+    },
+    "chenxiang": {
+      "name": "Chenxiang",
+      "description": "Young hero who split the mountain, wields the Lotus Lantern"
+    },
+    "six_eared_macaque": {
+      "name": "Six-Eared Macaque",
+      "description": "The false Monkey King, commands countless monkey clones"
+    },
     "unlockCharacter": "Unlock Character",
     "locked": "Locked",
     "unlockCondition": "Unlock Condition",
@@ -163,6 +187,10 @@
     "title": "Character"
   },
   "maps": {
+    "cleared": "Cleared",
+    "firstClearReward": "First clear reward",
+    "clearReward": "Clear reward",
+    "enemyStrength": "Late-game enemy HP",
     "chapter1": {
       "name": "Chapter 1 - Lair of Wolves and Tigers",
       "description": "First steps in the journey, trials of Black Wind Mountain"
@@ -199,6 +227,9 @@
     "chapter": "Complete Chapter {value}"
   },
   "shop": {
+    "level": "Level",
+    "effect": "Current",
+    "next": "Next",
     "title": "Permanent Upgrades",
     "hint": "Upgrade permanent stats to become stronger!",
     "infoText": "* Reset refunds 100% of spent gold",
@@ -321,6 +352,30 @@
     "dragon_scale_sword": {
       "name": "Dragon Scale Sword",
       "description": "White Dragon's blade with dragon scales, launches tracking projectiles"
+    },
+    "samadhi_fire": {
+      "name": "Samadhi Fire",
+      "description": "Red Boy's True Fire of Samadhi, leaves burning fields among enemies"
+    },
+    "golden_cymbals": {
+      "name": "Golden Cymbals",
+      "description": "Yellow Brow King's cymbals clamp shut, trapping and stunning demons"
+    },
+    "spider_silk": {
+      "name": "Spider Silk",
+      "description": "Silk Cave webs that ensnare enemies and greatly slow them"
+    },
+    "lotus_lantern": {
+      "name": "Lotus Lantern",
+      "description": "Chenxiang's lantern, holy light chains between enemies"
+    },
+    "monkey_hairs": {
+      "name": "Monkey Hair Clones",
+      "description": "Pluck a hair to summon monkey clones that hunt enemies"
+    },
+    "xiaotian_hound": {
+      "name": "Xiaotian Hound",
+      "description": "Erlang Shen's celestial hound, automatically bites nearby enemies"
     },
     "three_pointed_blade": {
       "name": "Three-Pointed Blade",

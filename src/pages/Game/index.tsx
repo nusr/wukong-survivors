@@ -4,6 +4,7 @@ import { GameScene } from "../../game/GameScene";
 import { EVENT_MAP, ENABLE_DEBUG } from "../../constant";
 import Phaser from "phaser";
 import EventBus from "../../game/eventBus";
+import LoadingOverlay from "./LoadingOverlay";
 
 interface GameWrapperProps {
   onBack: () => void;
@@ -42,6 +43,11 @@ const GameWrapper: React.FC<GameWrapperProps> = ({ onBack }) => {
   const gameRef = useRef<Phaser.Game | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isLoading, setIsLoading] = useState(true);
+  // Keep the latest callback without re-subscribing on every render
+  const onBackRef = useRef(onBack);
+  useEffect(() => {
+    onBackRef.current = onBack;
+  }, [onBack]);
 
   useEffect(() => {
     if (!containerRef.current || gameRef.current) return;
@@ -57,7 +63,8 @@ const GameWrapper: React.FC<GameWrapperProps> = ({ onBack }) => {
   }, []);
 
   useEffect(() => {
-    EventBus.on(EVENT_MAP.BACK_TO_HOME, onBack);
+    const handleBack = () => onBackRef.current();
+    EventBus.on(EVENT_MAP.BACK_TO_HOME, handleBack);
     const handleGameInitialized = () => {
       setIsLoading(false);
     };
@@ -75,7 +82,7 @@ const GameWrapper: React.FC<GameWrapperProps> = ({ onBack }) => {
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      EventBus.off(EVENT_MAP.BACK_TO_HOME, onBack);
+      EventBus.off(EVENT_MAP.BACK_TO_HOME, handleBack);
       EventBus.off(EVENT_MAP.GAME_INITIALIZED, handleGameInitialized);
     };
   }, []);
@@ -87,14 +94,7 @@ const GameWrapper: React.FC<GameWrapperProps> = ({ onBack }) => {
         ref={containerRef}
         data-testid="game-container"
       />
-      {isLoading && (
-        <div className={styles.loadingOverlay} data-testid="loading-overlay">
-          <div
-            className={styles.loadingSpinner}
-            data-testid="loading-spinner"
-          ></div>
-        </div>
-      )}
+      {isLoading && <LoadingOverlay />}
     </>
   );
 };

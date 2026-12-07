@@ -25,12 +25,13 @@
     "e2e:debug": "playwright test --debug",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "prepare": "husky"
+    "prepare": "husky",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "dependencies": {
-    "@sentry/react": "^11.20.0",
-    "i18next": "^27.2.9",
-    "lodash": "^4.18.1",
+    "@sentry/react": "^11.23.0",
+    "i18next": "^27.2.11",
     "phaser": "^4.2.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -39,25 +40,31 @@
   },
   "devDependencies": {
     "@codecov/vite-plugin": "^2.0.1",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.13",
-    "@types/lodash": "^4.17.27",
+    "@testing-library/user-event": "^14.6.14",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "canvas": "^3.2.3",
     "husky": "^9.1.7",
     "jsdom": "^31.0.1",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
+    "lint-staged": "^17.7.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "typescript": "^7.0.2",
-    "vite": "^8.4.0",
-    "vitest": "^5.1.1"
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   },
-  "packageManager": "yarn@1.22.22"
+  "packageManager": "yarn@1.22.22",
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "oxlint --fix",
+      "vitest related --run"
+    ]
+  }
 }

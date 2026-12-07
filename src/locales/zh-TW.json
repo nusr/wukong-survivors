@@ -155,6 +155,30 @@
       "name": "白龍馬",
       "description": "龍王三太子化身，迅捷的天界神駒"
     },
+    "nezha": {
+      "name": "哪吒",
+      "description": "三壇海會大神，腳踏風火輪，手持乾坤圈"
+    },
+    "silver_horn_king": {
+      "name": "銀角大王",
+      "description": "蓮花洞二大王，善用幌金繩束縛敵人"
+    },
+    "golden_horn_king": {
+      "name": "金角大王",
+      "description": "蓮花洞大王，手持紫金葫蘆收妖"
+    },
+    "guanyin": {
+      "name": "觀音菩薩",
+      "description": "大慈大悲救苦救難，福緣深厚，手持玉淨瓶"
+    },
+    "chenxiang": {
+      "name": "沉香",
+      "description": "劈山救母的少年英雄，手持寶蓮燈"
+    },
+    "six_eared_macaque": {
+      "name": "六耳獼猴",
+      "description": "真假美猴王，能化出無數猴子分身"
+    },
     "unlockCharacter": "選擇角色",
     "selectCharacter": "選擇角色",
     "locked": "已鎖定",
@@ -163,6 +187,10 @@
     "title": "角色"
   },
   "maps": {
+    "cleared": "已通關",
+    "firstClearReward": "首通獎勵",
+    "clearReward": "通關獎勵",
+    "enemyStrength": "終局敵人生命",
     "chapter1": {
       "name": "第1章 - 狼虎之穴",
       "description": "旅程的第一步，黑風山的考驗"
@@ -199,6 +227,9 @@
     "chapter": "通關第{value}章 "
   },
   "shop": {
+    "level": "等級",
+    "effect": "當前效果",
+    "next": "下一級",
     "title": "永久升級",
     "hint": "升級永久屬性變得更強！",
     "infoText": "* 重置返還100%花費的金幣",
@@ -321,6 +352,30 @@
     "dragon_scale_sword": {
       "name": "龍鱗劍",
       "description": "白龍之劍佈滿龍鱗，發射追蹤彈幕"
+    },
+    "samadhi_fire": {
+      "name": "三昧真火",
+      "description": "紅孩兒的三昧真火，在敵群中留下持續燃燒的火域"
+    },
+    "golden_cymbals": {
+      "name": "金鐃",
+      "description": "黃眉大王的金鐃，合攏困敵，震暈範圍內妖魔"
+    },
+    "spider_silk": {
+      "name": "盤絲",
+      "description": "盤絲洞的蛛絲，命中後結網，大幅減速敵人"
+    },
+    "lotus_lantern": {
+      "name": "寶蓮燈",
+      "description": "沉香的寶蓮燈，聖光在敵人間連鎖跳躍"
+    },
+    "monkey_hairs": {
+      "name": "毫毛分身",
+      "description": "拔一根毫毛，變出追蹤敵人的猴子分身"
+    },
+    "xiaotian_hound": {
+      "name": "哮天犬",
+      "description": "二郎神的神犬，自動追咬附近的敵人"
     },
     "three_pointed_blade": {
       "name": "三尖兩刃刀",

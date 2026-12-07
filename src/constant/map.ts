@@ -1,5 +1,4 @@
 import type { GameMap, PermanentUpgrade, GameSave } from "../types";
-import { upgradeLevelGold } from "../util";
 
 export const DEFAULT_GAME_TIME = 30 * 60; // 30 minutes in seconds
 // Map data - Wukong chapters
@@ -97,6 +96,21 @@ export const MAPS: GameMap[] = [
 ];
 // Permanent upgrade configuration
 
+/** Price formula used before per-upgrade pricing; kept to migrate old saves */
+export const legacyUpgradeCost = (level: number) => level * 100 + 100;
+
+export const UPGRADE_COST_GROWTH = 1.35;
+
+/**
+ * Exponential upgrade pricing: early levels are cheap, later levels cost
+ * progressively more. Rounded to a multiple of 10.
+ */
+export const createUpgradeCost =
+  (baseCost: number, growth = UPGRADE_COST_GROWTH) =>
+  (level: number) =>
+    Math.round((baseCost * Math.pow(growth, level)) / 10) * 10;
+
+
 export const BASE_UPGRADE_PERCENTAGE = 0.02;
 export const MAX_UPGRADE_LEVEL = 10;
 
@@ -104,56 +118,60 @@ export const PERMANENT_UPGRADES: PermanentUpgrade[] = [
   {
     id: "attack",
     maxLevel: MAX_UPGRADE_LEVEL,
-    cost: upgradeLevelGold,
+    cost: createUpgradeCost(150),
     effect: (level) => level * 3,
   },
   {
     id: "health",
     maxLevel: MAX_UPGRADE_LEVEL,
-    cost: upgradeLevelGold,
+    cost: createUpgradeCost(100),
     effect: (level) => level * 10,
   },
   {
     id: "armor",
     maxLevel: MAX_UPGRADE_LEVEL,
-    cost: upgradeLevelGold,
+    cost: createUpgradeCost(120),
     effect: (level) => level * 2,
   },
   {
     id: "luck",
     maxLevel: MAX_UPGRADE_LEVEL,
-    cost: upgradeLevelGold,
+    cost: createUpgradeCost(120),
     effect: (level) => level * 2,
   },
   {
     id: "speed",
     maxLevel: MAX_UPGRADE_LEVEL,
-    cost: upgradeLevelGold,
+    cost: createUpgradeCost(100),
     effect: (level) => level * 5,
   },
   {
     id: "expBonus",
     maxLevel: MAX_UPGRADE_LEVEL,
-    cost: upgradeLevelGold,
+    cost: createUpgradeCost(150),
     effect: (level) => level * BASE_UPGRADE_PERCENTAGE,
+    isPercent: true,
   },
   {
     id: "critRate",
     maxLevel: MAX_UPGRADE_LEVEL,
-    cost: upgradeLevelGold,
+    cost: createUpgradeCost(200),
     effect: (level) => level * BASE_UPGRADE_PERCENTAGE,
+    isPercent: true,
   },
   {
     id: "magnetBonus",
     maxLevel: MAX_UPGRADE_LEVEL,
-    cost: upgradeLevelGold,
+    cost: createUpgradeCost(80),
     effect: (level) => level * BASE_UPGRADE_PERCENTAGE,
+    isPercent: true,
   },
   {
     id: "collectRange",
     maxLevel: MAX_UPGRADE_LEVEL,
-    cost: upgradeLevelGold,
+    cost: createUpgradeCost(80),
     effect: (level) => level * BASE_UPGRADE_PERCENTAGE,
+    isPercent: true,
   },
 ];
 // Default save data
@@ -164,6 +182,8 @@ export const DEFAULT_SAVE: GameSave = {
   bestSurvivalTime: 0,
   totalPlayTime: 0,
   completedChapters: [],
+  lifetimeGold: 0,
+  spentGold: 0,
   attack: 0,
   health: 0,
   armor: 0,
@@ -176,3 +196,45 @@ export const DEFAULT_SAVE: GameSave = {
 };
 
 export const WORLD_SIZE = 4000;
+
+export interface ChapterScaling {
+  /** Enemy health multiplier */
+  health: number;
+  /** Enemy contact damage multiplier */
+  damage: number;
+  /** Multiplier applied to the number of enemies per wave */
+  waveSize: number;
+  /** Chance that a spawned enemy is an elite */
+  eliteChance: number;
+}
+
+/**
+ * How tough a chapter is at a point in the run.
+ * `progress` is elapsed / chapter duration (0-1), so shortening the chapter
+ * time in settings compresses the curve instead of skipping it.
+ */
+export const getChapterScaling = (
+  difficulty: number,
+  progress: number,
+): ChapterScaling => {
+  const p = Math.min(1, Math.max(0, progress));
+  return {
+    health: 1 + p * (0.5 + 0.25 * difficulty),
+    damage: 1 + p * 0.15 * difficulty,
+    waveSize: 1 + Math.floor(p * (1 + 0.25 * difficulty)),
+    eliteChance: Math.min(0.3, 0.02 + p * (0.15 + 0.025 * difficulty)),
+  };
+};
+
+export const FIRST_CLEAR_REWARD_PER_DIFFICULTY = 500;
+export const REPEAT_CLEAR_REWARD_PER_DIFFICULTY = 100;
+
+/** Gold awarded for surviving a chapter to the end */
+export const getChapterClearReward = (
+  difficulty: number,
+  firstClear: boolean,
+): number =>
+  difficulty *
+  (firstClear
+    ? FIRST_CLEAR_REWARD_PER_DIFFICULTY
+    : REPEAT_CLEAR_REWARD_PER_DIFFICULTY);

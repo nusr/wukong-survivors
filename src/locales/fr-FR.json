@@ -155,6 +155,30 @@
       "name": "Cheval Dragon Blanc",
       "description": "Prince Dragon sous forme de cheval, coursier céleste rapide"
     },
+    "nezha": {
+      "name": "Nezha",
+      "description": "Troisième Prince Lotus, guerrier agile à l'Anneau de l'Univers"
+    },
+    "silver_horn_king": {
+      "name": "Roi Corne d'Argent",
+      "description": "Démon de la Grotte du Lotus, ligote ses ennemis avec la Corde d'Or"
+    },
+    "golden_horn_king": {
+      "name": "Roi Corne d'Or",
+      "description": "Roi démon de la Grotte du Lotus maniant la Gourde d'Or Pourpre"
+    },
+    "guanyin": {
+      "name": "Guanyin",
+      "description": "Bodhisattva de la Compassion, grande chance et Vase de Pureté de Jade"
+    },
+    "chenxiang": {
+      "name": "Chenxiang",
+      "description": "Jeune héros qui fendit la montagne, porte la Lanterne de Lotus"
+    },
+    "six_eared_macaque": {
+      "name": "Macaque à Six Oreilles",
+      "description": "Le faux Roi Singe, commande d'innombrables clones de singe"
+    },
     "unlockCharacter": "Débloquer un personnage",
     "locked": "Verrouillé",
     "unlockCondition": "Condition de déblocage",
@@ -163,6 +187,10 @@
     "title": "Personnage"
   },
   "maps": {
+    "cleared": "Terminé",
+    "firstClearReward": "Récompense de première victoire",
+    "clearReward": "Récompense",
+    "enemyStrength": "PV ennemis en fin de partie",
     "chapter1": {
       "name": "Chapitre 1 - Caverne de Loups et Tigres",
       "description": "Les premiers pas du voyage, épreuves de la Montagne du Vent Noir"
@@ -199,6 +227,9 @@
     "chapter": "Terminer le chapitre {value} "
   },
   "shop": {
+    "level": "Niveau",
+    "effect": "Actuel",
+    "next": "Suivant",
     "title": "Améliorations permanentes",
     "hint": "Améliorez les caractéristiques permanentes pour devenir plus fort!",
     "infoText": "* Réinitialiser rend 100% de l'or dépensé",
@@ -321,6 +352,30 @@
     "dragon_scale_sword": {
       "name": "Épée Écaille de Dragon",
       "description": "Lame du Dragon Blanc couverte d'écailles, lance des projectiles guidés"
+    },
+    "samadhi_fire": {
+      "name": "Feu de Samadhi",
+      "description": "Le vrai feu de Samadhi de l'Enfant Rouge laisse des zones brûlantes"
+    },
+    "golden_cymbals": {
+      "name": "Cymbales Dorées",
+      "description": "Les cymbales du Roi aux Sourcils Jaunes se referment, piégeant et étourdissant les démons"
+    },
+    "spider_silk": {
+      "name": "Soie d'Araignée",
+      "description": "Toiles de la Grotte de Soie qui entravent et ralentissent fortement les ennemis"
+    },
+    "lotus_lantern": {
+      "name": "Lanterne de Lotus",
+      "description": "La lanterne de Chenxiang, une lumière sacrée qui rebondit entre les ennemis"
+    },
+    "monkey_hairs": {
+      "name": "Clones de Poil de Singe",
+      "description": "Arrachez un poil pour invoquer des clones de singe qui traquent les ennemis"
+    },
+    "xiaotian_hound": {
+      "name": "Chien Xiaotian",
+      "description": "Le chien céleste d'Erlang Shen mord automatiquement les ennemis proches"
     },
     "three_pointed_blade": {
       "name": "Lame à Trois Pointes",

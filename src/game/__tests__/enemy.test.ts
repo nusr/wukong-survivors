@@ -38,9 +38,11 @@ describe("Enemy", () => {
         },
       },
       time: {
+        now: 0,
         delayedCall: vi.fn((_delay, callback) => callback()),
       },
       spawnExperience: vi.fn(),
+      onEnemyKilled: vi.fn(),
     };
 
     enemy = new Enemy(mockScene, 0, 0, enemyType);
@@ -104,7 +106,53 @@ describe("Enemy", () => {
     expect(enemy.isDead).toBe(true);
     expect(result).toBe(true);
     expect(mockScene.spawnExperience).toHaveBeenCalled();
+    expect(mockScene.onEnemyKilled).toHaveBeenCalledWith(enemy);
     expect(enemy.sprite.destroy).toHaveBeenCalled();
+  });
+
+  it("should report each death only once", () => {
+    enemy.takeDamage(enemy.health + 1);
+    enemy.takeDamage(10);
+
+    expect(mockScene.onEnemyKilled).toHaveBeenCalledTimes(1);
+  });
+
+  it("should not chase the player while knocked back", () => {
+    mockScene.time.now = 1000;
+    enemy.knockback(300, 0, 250);
+    (enemy.sprite.setVelocity as any).mockClear();
+
+    mockScene.time.now = 1100;
+    enemy.update({ x: 500, y: 500 });
+    expect(enemy.sprite.setVelocity).not.toHaveBeenCalled();
+
+    mockScene.time.now = 1300;
+    enemy.update({ x: 500, y: 500 });
+    expect(enemy.sprite.setVelocity).toHaveBeenCalled();
+  });
+
+  it("should not stack slows into a permanent speed loss", () => {
+    const baseSpeed = enemy.speed;
+    mockScene.time.now = 0;
+
+    enemy.applySlow(0.5, 1000);
+    enemy.applySlow(0.5, 1000);
+    expect(enemy.speed).toBe(baseSpeed * 0.5);
+
+    mockScene.time.now = 1500;
+    enemy.update({ x: 500, y: 500 });
+    expect(enemy.speed).toBe(baseSpeed);
+  });
+
+  it("should keep the strongest active slow", () => {
+    const baseSpeed = enemy.speed;
+    mockScene.time.now = 0;
+
+    enemy.applySlow(0, 1000);
+    enemy.applySlow(0.5, 500);
+
+    expect(enemy.speed).toBe(0);
+    expect(enemy.speed).toBeLessThan(baseSpeed);
   });
 
   it("should set velocity correctly", () => {
@@ -122,6 +170,34 @@ describe("Enemy", () => {
 
     // Should not throw error
     expect(() => enemy.setVelocity(50, 100)).not.toThrow();
+  });
+
+  it("should return a pooled sprite on death and release it only once", () => {
+    const pool = {
+      acquire: vi.fn(() => mockScene.physics.add.sprite()),
+      release: vi.fn(),
+    };
+    const pooled = new Enemy(
+      mockScene,
+      0,
+      0,
+      enemyType,
+      undefined,
+      pool as any,
+    );
+
+    expect(pool.acquire).toHaveBeenCalledWith(0, 0, enemyType);
+    pooled.takeDamage(pooled.maxHealth);
+    pooled.destroy();
+
+    expect(pool.release).toHaveBeenCalledTimes(1);
+    expect(pooled.sprite.destroy).not.toHaveBeenCalled();
+  });
+
+  it("should ignore velocity changes once dead", () => {
+    enemy.takeDamage(enemy.maxHealth);
+    enemy.setVelocity(10, 10);
+    expect((enemy.sprite.body as any).setVelocity).not.toHaveBeenCalled();
   });
 
   it("should destroy enemy correctly", () => {
@@ -153,6 +229,8 @@ describe("EnemySpawner", () => {
     // Mock scene
     mockScene = {
       getPlayTime: vi.fn().mockReturnValue(0),
+      getRunProgress: vi.fn().mockReturnValue(0),
+      getRunDuration: vi.fn().mockReturnValue(1800),
       spawnExperience: vi.fn(),
       physics: {
         add: {
@@ -266,30 +344,50 @@ describe("EnemySpawner", () => {
     );
   });
 
-  it("should select enemy type based on game time", () => {
-    // Set game time to 10 minutes to increase elite chance
-    mockScene.getPlayTime = vi.fn().mockReturnValue(600000);
+  it("should spawn elites late in the run", () => {
+    mockScene.getRunProgress = vi.fn().mockReturnValue(1);
+    const random = vi.spyOn(Math, "random").mockReturnValue(0.1);
 
-    const spawner = new EnemySpawner(mockScene, availableEnemies);
-
-    // Simplify this test to avoid complex mocking
-    // Just verify the function returns a valid enemy type
+    const spawner = new EnemySpawner(mockScene, availableEnemies, 3);
     const enemyType = spawner["selectEnemyType"]();
 
-    expect(availableEnemies).toContain(enemyType);
+    expect(ENEMIES_DATA[enemyType].rank).toBe("elite");
+    random.mockRestore();
   });
 
-  it("should select minion enemy when elite chance not triggered", () => {
-    // Set game time to 0
-    mockScene.getPlayTime = vi.fn().mockReturnValue(0);
+  it("should spawn minions at the start of the run", () => {
+    mockScene.getRunProgress = vi.fn().mockReturnValue(0);
+    const random = vi.spyOn(Math, "random").mockReturnValue(0.1);
 
-    const spawner = new EnemySpawner(mockScene, availableEnemies);
-
-    // Simplify this test to avoid complex mocking
-    // Just verify the function returns a valid enemy type
+    const spawner = new EnemySpawner(mockScene, availableEnemies, 6);
     const enemyType = spawner["selectEnemyType"]();
 
-    expect(availableEnemies).toContain(enemyType);
+    expect(ENEMIES_DATA[enemyType].rank).toBe("minion");
+    random.mockRestore();
+  });
+
+  it("should scale enemy stats with chapter difficulty and run progress", () => {
+    mockScene.getRunProgress = vi.fn().mockReturnValue(1);
+    const easy = new EnemySpawner(mockScene, ["wolf_minion"], 1);
+    const hard = new EnemySpawner(mockScene, ["wolf_minion"], 6);
+
+    easy["spawnEnemy"]({ x: 0, y: 0 });
+    hard["spawnEnemy"]({ x: 0, y: 0 });
+
+    const base = ENEMIES_DATA.wolf_minion.health;
+    const easyHp = easy.getEnemies()[0].maxHealth;
+    const hardHp = hard.getEnemies()[0].maxHealth;
+    expect(easyHp).toBeGreaterThan(base);
+    expect(hardHp).toBeGreaterThan(easyHp);
+  });
+
+  it("should compress the difficulty ramp for shorter chapters", () => {
+    mockScene.getRunDuration = vi.fn().mockReturnValue(300);
+    const spawner = new EnemySpawner(mockScene, availableEnemies);
+
+    spawner.update(0, 5000, mockPlayerPos);
+
+    expect(spawner["enemiesPerWave"]).toBe(3);
   });
 
   it("should clear all enemies", () => {

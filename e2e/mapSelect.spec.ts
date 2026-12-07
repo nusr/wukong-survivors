@@ -5,13 +5,11 @@ test("map select page loads correctly", async ({ page }) => {
   await page.locator('[data-testid="start-button"]').click();
 
   // Wait for character select page to load
-  await page.waitForTimeout(500);
 
   // Click the start button to go to map select page
   await page.locator('[data-testid="start-button"]').click();
 
   // Wait for map select page to load
-  await page.waitForTimeout(500);
 
   // Check that the page title is present
   await expect(page.locator('[data-testid="page-title"]')).toBeVisible();
@@ -39,13 +37,11 @@ test("can select a map and see details", async ({ page }) => {
   await page.locator('[data-testid="start-button"]').click();
 
   // Wait for character select page to load
-  await page.waitForTimeout(500);
 
   // Click the start button to go to map select page
   await page.locator('[data-testid="start-button"]').click();
 
   // Wait for map select page to load
-  await page.waitForTimeout(500);
 
   // Select the first map (chapter1)
   const firstMapCard = page.locator('[data-testid="map-card-chapter1"]');
@@ -68,19 +64,16 @@ test("can go back to character select from map select", async ({ page }) => {
   await page.locator('[data-testid="start-button"]').click();
 
   // Wait for character select page to load
-  await page.waitForTimeout(500);
 
   // Click the start button to go to map select page
   await page.locator('[data-testid="start-button"]').click();
 
   // Wait for map select page to load
-  await page.waitForTimeout(500);
 
   // Click the back to character select button
   await page.locator('[data-testid="back-to-home-button"]').click();
 
   // Wait for character select page to load
-  await page.waitForTimeout(500);
 
   // Check that we're back on the character select page
   await expect(page.locator('[data-testid="characters-grid"]')).toBeVisible();

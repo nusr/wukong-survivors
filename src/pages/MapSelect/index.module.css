@@ -22,6 +22,7 @@
   border-radius: var(--content-padding);
   padding: var(--content-padding);
   text-align: center;
+  font-family: inherit;
   cursor: pointer;
   transition: all 0.3s;
   position: relative;
@@ -45,6 +46,11 @@
 .mapCard.locked {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.mapCard:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 3px;
 }
 
 .chapterBadge {
@@ -110,4 +116,10 @@
 
 .difficultyInfo strong {
   color: var(--primary-color);
+}
+
+.clearedBadge {
+  color: #4caf50;
+  font-size: var(--body-font-size);
+  font-weight: bold;
 }

@@ -17,8 +17,7 @@ export enum SoundEffect {
  */
 export class AudioManager {
   private scene: GameScene;
-  private isPlayerSoundEnabled = false;
-  private music: Phaser.Sound.BaseSound | null = null;
+  private sounds = new Map<SoundEffect, Phaser.Sound.BaseSound>();
 
   constructor(scene: GameScene) {
     this.scene = scene;
@@ -39,35 +38,43 @@ export class AudioManager {
   public playSfx(effect: SoundEffect): void {
     const { musicEnabled, musicVolume } = useSettingStore.getState();
 
-    if (!musicEnabled || this.isPlayerSoundEnabled || musicVolume === 0) return;
-    this.isPlayerSoundEnabled = true;
+    if (!musicEnabled || this.sounds.has(effect) || musicVolume === 0) return;
 
+    let sound: Phaser.Sound.BaseSound | undefined;
     try {
-      this.music = this.scene.sound.add(effect, {
+      sound = this.scene.sound.add(effect, {
         volume: musicVolume,
       });
-      this.music.play();
+      this.sounds.set(effect, sound);
+      const currentSound = sound;
+      const dispose = () => {
+        if (this.sounds.get(effect) !== currentSound) return;
+        this.sounds.delete(effect);
+        currentSound.stop();
+        currentSound.destroy();
+      };
 
-      // Clean up after playing
-      this.music.once("complete", () => {
-        this.stopMusic();
-      });
-      this.music.once("error", (error: Error) => {
+      sound.once("complete", dispose);
+      sound.once("error", (error: Error) => {
         console.log(`Sound effect error: ${effect}`, error);
-        this.stopMusic();
+        dispose();
       });
+      if (this.sounds.get(effect) === sound) sound.play();
     } catch (error) {
-      this.stopMusic();
+      if (sound && this.sounds.get(effect) === sound) {
+        this.sounds.delete(effect);
+        sound.stop();
+        sound.destroy();
+      }
       console.log(`Failed to play sound effect: ${effect}`, error);
     }
   }
 
   public stopMusic(): void {
-    if (this.music) {
-      this.music.stop();
-      this.music.destroy();
-      this.music = null;
+    for (const sound of this.sounds.values()) {
+      sound.stop();
+      sound.destroy();
     }
-    this.isPlayerSoundEnabled = false;
+    this.sounds.clear();
   }
 }

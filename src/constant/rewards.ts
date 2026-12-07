@@ -373,6 +373,68 @@ export const WEAPONS: Record<WeaponType, WeaponData> = {
     level: 1,
     maxLevel: 5,
   },
+
+  // ===== 新增武器 =====
+  samadhi_fire: {
+    id: "samadhi_fire",
+    name: "三昧真火",
+    description: "红孩儿的三昧真火，在敌群中留下持续燃烧的火域",
+    rarity: "epic",
+    baseDamage: 26,
+    attackSpeed: 2200,
+    level: 1,
+    maxLevel: 5,
+  },
+  golden_cymbals: {
+    id: "golden_cymbals",
+    name: "金铙",
+    description: "黄眉大王的金铙，合拢困敌，震晕范围内妖魔",
+    rarity: "legendary",
+    baseDamage: 40,
+    attackSpeed: 3400,
+    level: 1,
+    maxLevel: 5,
+  },
+  spider_silk: {
+    id: "spider_silk",
+    name: "盘丝",
+    description: "盘丝洞的蛛丝，命中后结网，大幅减速敌人",
+    rarity: "rare",
+    baseDamage: 14,
+    attackSpeed: 1500,
+    level: 1,
+    maxLevel: 5,
+  },
+  lotus_lantern: {
+    id: "lotus_lantern",
+    name: "宝莲灯",
+    description: "沉香的宝莲灯，圣光在敌人间连锁跳跃",
+    rarity: "legendary",
+    baseDamage: 36,
+    attackSpeed: 1800,
+    level: 1,
+    maxLevel: 5,
+  },
+  monkey_hairs: {
+    id: "monkey_hairs",
+    name: "毫毛分身",
+    description: "拔一根毫毛，变出追踪敌人的猴子分身",
+    rarity: "epic",
+    baseDamage: 20,
+    attackSpeed: 1400,
+    level: 1,
+    maxLevel: 5,
+  },
+  xiaotian_hound: {
+    id: "xiaotian_hound",
+    name: "哮天犬",
+    description: "二郎神的神犬，自动追咬附近的敌人",
+    rarity: "rare",
+    baseDamage: 16,
+    attackSpeed: 400,
+    level: 1,
+    maxLevel: 5,
+  },
 };
 
 // Elixir configuration data
@@ -629,6 +691,36 @@ export const WEAPON_RECIPES: Record<
   dragon_scale_sword: {
     materials: ["ice_needle", "twin_blades"],
     result: "dragon_scale_sword",
+  },
+  // Samadhi Fire: Fire Lance + Wind Fire Wheels (Red Boy's true fire)
+  samadhi_fire: {
+    materials: ["fire_lance", "wind_fire_wheels"],
+    result: "samadhi_fire",
+  },
+  // Golden Cymbals: Violet Bell + Demon Mace (Yellow Brow King's trap)
+  golden_cymbals: {
+    materials: ["violet_bell", "mace"],
+    result: "golden_cymbals",
+  },
+  // Spider Silk: Ice Needle + Golden Rope (Silk Cave webs)
+  spider_silk: {
+    materials: ["ice_needle", "golden_rope"],
+    result: "spider_silk",
+  },
+  // Lotus Lantern: Thunder Drum + Jade Purity Bottle (holy chained light)
+  lotus_lantern: {
+    materials: ["thunder_drum", "jade_purity_bottle"],
+    result: "lotus_lantern",
+  },
+  // Monkey Hairs: Golden Staff + Golden Rope (Wukong's clone magic)
+  monkey_hairs: {
+    materials: ["golden_staff", "golden_rope"],
+    result: "monkey_hairs",
+  },
+  // Xiaotian Hound: Three Pointed Blade + Twin Blades (Erlang Shen's hound)
+  xiaotian_hound: {
+    materials: ["three_pointed_blade", "twin_blades"],
+    result: "xiaotian_hound",
   },
 };
 

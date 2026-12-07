@@ -1,8 +1,17 @@
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { GameMap, MapType } from "../../types/types";
-import { MAPS } from "../../constant/map";
-import { useUnlockedMaps, useSelectedMap, useAppStore } from "../../store";
+import {
+  MAPS,
+  getChapterClearReward,
+  getChapterScaling,
+} from "../../constant/map";
+import {
+  useUnlockedMaps,
+  useSelectedMap,
+  useAppStore,
+  useCompletedChapters,
+} from "../../store";
 import styles from "./index.module.css";
 
 interface MapSelectProps {
@@ -22,6 +31,7 @@ const MAP_COLORS: Record<MapType, string> = {
 const MapSelect: React.FC<MapSelectProps> = ({ onConfirm, onBack }) => {
   const [t] = useTranslation();
   const unlockedMaps = useUnlockedMaps();
+  const completedChapters = useCompletedChapters();
 
   const mapId = useSelectedMap();
 
@@ -52,40 +62,53 @@ const MapSelect: React.FC<MapSelectProps> = ({ onConfirm, onBack }) => {
         {MAPS.map((map) => {
           const isUnlocked = unlockedMaps.includes(map.id);
           const isSelected = selectedMap?.id === map.id;
+          const isCleared = completedChapters.includes(map.id);
           const chapterColor = MAP_COLORS[map.id];
 
           return (
-            <div
+            <button
+              type="button"
               key={map.id}
               className={`${styles.mapCard} ${isUnlocked ? styles.unlocked : styles.locked} ${isSelected ? styles.selected : ""}`}
               data-testid={`map-card-${map.id}`}
+              aria-disabled={!isUnlocked}
+              aria-pressed={isSelected}
               onClick={() => handleMapClick(map)}
             >
-              <div
+              <span
                 className={styles.chapterBadge}
                 style={{ backgroundColor: chapterColor }}
               >
                 {t("maps.selectMap")} {map.chapter}
-              </div>
+              </span>
 
-              <div className={styles.mapName}>
+              <span className={styles.mapName}>
                 {isUnlocked ? t(`maps.${map.id}.name`) : "???"}
-              </div>
+              </span>
 
               {isUnlocked && (
-                <div className={styles.difficulty}>
+                <span className={styles.difficulty}>
                   {"★".repeat(map.difficulty)}
-                </div>
+                </span>
+              )}
+
+              {isCleared && (
+                <span
+                  className={styles.clearedBadge}
+                  data-testid={`map-cleared-${map.id}`}
+                >
+                  ✓ {t("maps.cleared")}
+                </span>
               )}
 
               {!isUnlocked && (
-                <div className={styles.unlockCondition}>
+                <span className={styles.unlockCondition}>
                   {t(`unlockConditions.${map.unlockCondition.type}`, {
                     value: map.unlockCondition.value,
                   })}
-                </div>
+                </span>
               )}
-            </div>
+            </button>
           );
         })}
       </div>
@@ -99,6 +122,25 @@ const MapSelect: React.FC<MapSelectProps> = ({ onConfirm, onBack }) => {
           <div className={styles.difficultyInfo}>
             <strong>{t("maps.difficulty")}:</strong>{" "}
             {"★".repeat(selectedMap.difficulty)}
+          </div>
+          <div className={styles.difficultyInfo} data-testid="map-enemy-strength">
+            <strong>{t("maps.enemyStrength")}:</strong> ×
+            {getChapterScaling(selectedMap.difficulty, 1).health.toFixed(2)}
+          </div>
+          <div className={styles.difficultyInfo} data-testid="map-clear-reward">
+            <strong>
+              {t(
+                completedChapters.includes(selectedMap.id)
+                  ? "maps.clearReward"
+                  : "maps.firstClearReward",
+              )}
+              :
+            </strong>{" "}
+            {getChapterClearReward(
+              selectedMap.difficulty,
+              !completedChapters.includes(selectedMap.id),
+            )}{" "}
+            💰
           </div>
         </div>
       )}

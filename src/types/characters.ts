@@ -44,7 +44,15 @@ export type CharacterType =
   | "tang_monk" // 唐僧（师父）
   | "sha_monk" // 沙僧（沙悟净）
   | "zhu_bajie" // 猪八戒（猪悟能）
-  | "white_dragon_horse"; // 白龙马（敖烈）
+  | "white_dragon_horse" // 白龙马（敖烈）
+
+  // 神话群英
+  | "nezha" // 哪吒（三坛海会大神）
+  | "guanyin" // 观音菩萨
+  | "golden_horn_king" // 金角大王
+  | "silver_horn_king" // 银角大王
+  | "chenxiang" // 沉香
+  | "six_eared_macaque"; // 六耳猕猴
 
 // 敌人类型（小怪、头目）
 export type EnemyType =

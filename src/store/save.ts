@@ -1,6 +1,10 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import { DEFAULT_SAVE, PERMANENT_UPGRADES } from "../constant";
+import {
+  DEFAULT_SAVE,
+  PERMANENT_UPGRADES,
+  legacyUpgradeCost,
+} from "../constant";
 import type { GameSave, PermanentUpgradeType, MapType } from "../types";
 import { useShallow } from "zustand/react/shallow";
 import { useAppStore } from "./app";
@@ -15,10 +19,37 @@ interface SaveStore extends GameSave {
   addKills: (amount: number) => void;
   updatePlayTime: (seconds: number) => void;
   upgradePermanent: (upgradeId: PermanentUpgradeType) => boolean;
-  resetPermanentUpgrades: () => void;
+  /** Reset all upgrades and refund the gold spent; returns the refund */
+  resetPermanentUpgrades: () => number;
   resetAll: () => void;
   completeChapter: (map: MapType[]) => void;
 }
+
+/**
+ * Saves created before `spentGold` / `lifetimeGold` existed: reconstruct the
+ * gold spent with the old flat price formula, and treat the current wallet
+ * plus that spend as the gold collected so far.
+ */
+export const migrateSave = <T extends GameSave>(save: T): T => {
+  const result = { ...save };
+  if (!Number.isFinite(result.spentGold) || result.spentGold < 0) {
+    result.spentGold = 0;
+  }
+  const hasUpgrades = PERMANENT_UPGRADES.some((u) => (result[u.id] || 0) > 0);
+  if (result.spentGold === 0 && hasUpgrades) {
+    result.spentGold = PERMANENT_UPGRADES.reduce((sum, u) => {
+      let spent = 0;
+      for (let i = 0; i < (result[u.id] || 0); i++) {
+        spent += legacyUpgradeCost(i);
+      }
+      return sum + spent;
+    }, 0);
+  }
+  const minimumLifetime = result.totalGold + result.spentGold;
+  if (!Number.isFinite(result.lifetimeGold)) result.lifetimeGold = 0;
+  result.lifetimeGold = Math.max(result.lifetimeGold, minimumLifetime);
+  return result;
+};
 
 // Create Zustand Store with persist middleware
 export const useSaveStore = create<SaveStore>()(
@@ -28,7 +59,10 @@ export const useSaveStore = create<SaveStore>()(
 
       // Actions
       addGold: (amount: number) => {
-        set({ totalGold: get().totalGold + amount });
+        set({
+          totalGold: get().totalGold + amount,
+          lifetimeGold: get().lifetimeGold + amount,
+        });
         useAppStore.getState().checkUnlocks();
       },
 
@@ -75,6 +109,7 @@ export const useSaveStore = create<SaveStore>()(
         if (state.totalGold >= cost) {
           set({
             totalGold: state.totalGold - cost,
+            spentGold: state.spentGold + cost,
             [upgradeId]: currentLevel + 1,
           });
           return true;
@@ -84,16 +119,8 @@ export const useSaveStore = create<SaveStore>()(
 
       resetPermanentUpgrades: () => {
         const state = get();
-        let refund = 0;
-
-        PERMANENT_UPGRADES.forEach((item) => {
-          const level = state[item.id] || 0;
-          for (let i = 0; i < level; i++) {
-            refund += item.cost(i);
-          }
-        });
-
-        refund = Math.floor(refund);
+        // Refund exactly what was paid, so price changes can't be exploited
+        const refund = Math.floor(state.spentGold);
 
         // Reset all levels
         const resetUpgrades: Partial<Record<PermanentUpgradeType, number>> = {};
@@ -104,7 +131,9 @@ export const useSaveStore = create<SaveStore>()(
         set({
           ...resetUpgrades,
           totalGold: state.totalGold + refund,
+          spentGold: 0,
         });
+        return refund;
       },
 
       resetAll: () => set({ ...DEFAULT_SAVE }),
@@ -122,17 +151,19 @@ export const useSaveStore = create<SaveStore>()(
     }),
     {
       name: SAVE_KEY,
-      merge: (persistedState, currentState) => ({
-        ...DEFAULT_SAVE,
-        ...currentState,
-        ...(persistedState as Partial<GameSave>),
-      }),
+      merge: (persistedState, currentState) =>
+        migrateSave({
+          ...DEFAULT_SAVE,
+          ...currentState,
+          ...(persistedState as Partial<GameSave>),
+        }),
       storage: createJSONStorage(() => localStorage),
     },
   ),
 );
 
 const getTotalGold = (state: GameSave) => state.totalGold;
+const getSpentGold = (state: GameSave) => state.spentGold;
 const getTotalKills = (state: GameSave) => state.totalKills;
 const getBestSurvivalTime = (state: GameSave) => state.bestSurvivalTime;
 const getTotalPlayTime = (state: GameSave) => state.totalPlayTime;
@@ -154,6 +185,7 @@ const getShopLevel = (
 });
 
 export const useTotalGold = () => useSaveStore(useShallow(getTotalGold));
+export const useSpentGold = () => useSaveStore(useShallow(getSpentGold));
 export const useTotalKills = () => useSaveStore(useShallow(getTotalKills));
 export const useBestSurvivalTime = () =>
   useSaveStore(useShallow(getBestSurvivalTime));

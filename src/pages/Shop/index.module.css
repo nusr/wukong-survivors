@@ -91,3 +91,23 @@
   color: var(--upgrade-color);
   font-weight: bold;
 }
+
+.hint {
+  color: #ccc;
+  font-size: var(--body-font-size);
+  text-align: center;
+  margin: 0 0 var(--content-padding);
+}
+
+.levelBar {
+  height: 6px;
+  background: var(--gray-color);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.levelBarFill {
+  height: 100%;
+  background: var(--primary-color);
+  transition: width 0.2s ease;
+}

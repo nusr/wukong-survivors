@@ -1,14 +1,18 @@
 import { defineConfig, type PluginOption } from "vite";
 import react from "@vitejs/plugin-react";
-import { version } from "./package.json" with { type: "json" };
+import pkg from "./package.json" with { type: "json" };
 import { codecovVitePlugin } from "@codecov/vite-plugin";
 
-const venderConfig = {
-  "react-vendor": ["react", "react-dom"],
+const vendorChunks: Record<string, string[]> = {
+  "react-vendor": ["react", "react-dom", "scheduler"],
   "i18next-vendor": ["i18next", "react-i18next"],
   "phaser-vendor": ["phaser"],
-  "util-vendor": ["lodash", "zustand", "@sentry/react"],
+  "sentry-vendor": ["@sentry", "@sentry-internal"],
+  "util-vendor": ["zustand"],
 };
+
+const escapeRegExp = (value: string) =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const preloadInfo = ["weapons/golden_staff.svg", "audio/player_fire.wav"]
   .map((v) => {
@@ -16,6 +20,7 @@ const preloadInfo = ["weapons/golden_staff.svg", "audio/player_fire.wav"]
 
     const asMap: Record<string, string> = {
       svg: "image",
+      mp3: "audio",
       wav: "audio",
     };
 
@@ -45,7 +50,7 @@ export default defineConfig({
   plugins: [
     react(),
     htmlSlot({
-      "<!--BUNDLE_INFO-->": `<script>window.__bundle_info = ${JSON.stringify({ time: new Date().toISOString(), commit_id: process.env.COMMIT_ID ?? `v${version}` })}</script>`,
+      "<!--BUNDLE_INFO-->": `<script>window.__bundle_info = ${JSON.stringify({ time: new Date().toISOString(), commit_id: process.env.COMMIT_ID ?? `v${pkg.version}` })}</script>`,
       "<!--PRELOAD_INFO-->": preloadInfo,
     }),
     codecovVitePlugin({
@@ -62,18 +67,15 @@ export default defineConfig({
     modulePreload: true,
     outDir: "./dist",
     sourcemap: true,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          if (!id.includes("node_modules")) {
-            return;
-          }
-
-          for (const [chunkName, chunks] of Object.entries(venderConfig)) {
-            if (chunks.some((chunk) => id.includes(`node_modules/${chunk}`))) {
-              return chunkName;
-            }
-          }
+        codeSplitting: {
+          groups: Object.entries(vendorChunks).map(([name, packages]) => ({
+            name,
+            test: new RegExp(
+              `[\\\\/]node_modules[\\\\/](${packages.map(escapeRegExp).join("|")})[\\\\/]`,
+            ),
+          })),
         },
       },
     },

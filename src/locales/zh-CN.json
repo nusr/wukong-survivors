@@ -155,6 +155,30 @@
       "name": "白龙马",
       "description": "龙王三太子化身，迅捷的天界神驹"
     },
+    "nezha": {
+      "name": "哪吒",
+      "description": "三坛海会大神，脚踏风火轮，手持乾坤圈"
+    },
+    "silver_horn_king": {
+      "name": "银角大王",
+      "description": "莲花洞二大王，善用幌金绳束缚敌人"
+    },
+    "golden_horn_king": {
+      "name": "金角大王",
+      "description": "莲花洞大王，手持紫金葫芦收妖"
+    },
+    "guanyin": {
+      "name": "观音菩萨",
+      "description": "大慈大悲救苦救难，福缘深厚，手持玉净瓶"
+    },
+    "chenxiang": {
+      "name": "沉香",
+      "description": "劈山救母的少年英雄，手持宝莲灯"
+    },
+    "six_eared_macaque": {
+      "name": "六耳猕猴",
+      "description": "真假美猴王，能化出无数猴子分身"
+    },
     "black_bear": {
       "name": "黑熊精",
       "description": "强大的熊妖，高生命和防御"
@@ -171,6 +195,10 @@
     "title": "角色"
   },
   "maps": {
+    "cleared": "已通关",
+    "firstClearReward": "首通奖励",
+    "clearReward": "通关奖励",
+    "enemyStrength": "终局敌人生命",
     "chapter1": {
       "name": "第一回 - 狼虎之穴",
       "description": "初入江湖，黑风山的考验"
@@ -207,6 +235,9 @@
     "chapter": "通关第{value}章 "
   },
   "shop": {
+    "level": "等级",
+    "effect": "当前效果",
+    "next": "下一级",
     "title": "永久强化",
     "hint": "提升永久属性，让你在游戏中更强大",
     "infoText": "* 重置强化会返还100%的金币",
@@ -329,6 +360,30 @@
     "dragon_scale_sword": {
       "name": "龙鳞剑",
       "description": "白龙之剑布满龙鳞，发射追踪弹幕"
+    },
+    "samadhi_fire": {
+      "name": "三昧真火",
+      "description": "红孩儿的三昧真火，在敌群中留下持续燃烧的火域"
+    },
+    "golden_cymbals": {
+      "name": "金铙",
+      "description": "黄眉大王的金铙，合拢困敌，震晕范围内妖魔"
+    },
+    "spider_silk": {
+      "name": "盘丝",
+      "description": "盘丝洞的蛛丝，命中后结网，大幅减速敌人"
+    },
+    "lotus_lantern": {
+      "name": "宝莲灯",
+      "description": "沉香的宝莲灯，圣光在敌人间连锁跳跃"
+    },
+    "monkey_hairs": {
+      "name": "毫毛分身",
+      "description": "拔一根毫毛，变出追踪敌人的猴子分身"
+    },
+    "xiaotian_hound": {
+      "name": "哮天犬",
+      "description": "二郎神的神犬，自动追咬附近的敌人"
     },
     "three_pointed_blade": {
       "name": "三尖两刃刀",

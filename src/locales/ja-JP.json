@@ -155,6 +155,30 @@
       "name": "白龍馬",
       "description": "龍王三太子の化身、迅速な天界の神馬"
     },
+    "nezha": {
+      "name": "哪吒",
+      "description": "三壇海会大神、風火輪に乗り乾坤圏を操る"
+    },
+    "silver_horn_king": {
+      "name": "銀角大王",
+      "description": "蓮花洞の二大王、幌金縄で敵を縛る"
+    },
+    "golden_horn_king": {
+      "name": "金角大王",
+      "description": "蓮花洞の大王、紫金紅葫蘆を操る"
+    },
+    "guanyin": {
+      "name": "観音菩薩",
+      "description": "大慈大悲の菩薩、強運に恵まれ玉浄瓶を持つ"
+    },
+    "chenxiang": {
+      "name": "沈香",
+      "description": "山を割り母を救った少年英雄、宝蓮灯を操る"
+    },
+    "six_eared_macaque": {
+      "name": "六耳獼猴",
+      "description": "偽りの美猴王、無数の猿の分身を操る"
+    },
     "unlockCharacter": "キャラクター選択",
     "locked": "ロック中",
     "unlockCondition": "解放条件",
@@ -163,6 +187,10 @@
     "title": "キャラクター"
   },
   "maps": {
+    "cleared": "クリア済み",
+    "firstClearReward": "初回クリア報酬",
+    "clearReward": "クリア報酬",
+    "enemyStrength": "終盤の敵HP",
     "chapter1": {
       "name": "第一回 - 狼虎の巣",
       "description": "旅の始まり、黒風山の試練"
@@ -199,6 +227,9 @@
     "chapter": "チャプター{value}をクリアする "
   },
   "shop": {
+    "level": "レベル",
+    "effect": "現在の効果",
+    "next": "次のレベル",
     "title": "永続アップグレード",
     "hint": "永続的なステータスアップで強くなろう！",
     "infoText": "* リセットすると使用したゴールドの100%が返還されます",
@@ -321,6 +352,30 @@
     "dragon_scale_sword": {
       "name": "龍鱗剣",
       "description": "龍の鱗を纏う白龍の剣、追尾弾を発射"
+    },
+    "samadhi_fire": {
+      "name": "三昧真火",
+      "description": "紅孩児の三昧真火、敵の群れに燃え続ける炎の領域を残す"
+    },
+    "golden_cymbals": {
+      "name": "金鐃",
+      "description": "黄眉大王の金鐃、閉じて敵を閉じ込め気絶させる"
+    },
+    "spider_silk": {
+      "name": "盤絲",
+      "description": "盤絲洞の蜘蛛の糸、命中すると巣を張り敵を大きく減速させる"
+    },
+    "lotus_lantern": {
+      "name": "宝蓮灯",
+      "description": "沈香の宝蓮灯、聖なる光が敵の間を連鎖する"
+    },
+    "monkey_hairs": {
+      "name": "毫毛分身",
+      "description": "毛を一本抜き、敵を追尾する猿の分身を呼び出す"
+    },
+    "xiaotian_hound": {
+      "name": "哮天犬",
+      "description": "二郎神の神犬、近くの敵に自動で噛みつく"
     },
     "three_pointed_blade": {
       "name": "三尖两刃刀",

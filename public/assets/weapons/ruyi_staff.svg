@@ -1,15 +1,32 @@
-<svg width="32" height="32" xmlns="http://www.w3.org/2000/svg">
-  <!-- Ruyi Staff - 如意金箍棒 (Ultimate form) -->
-  <rect x="14" y="2" width="4" height="28" fill="#FFD700"/>
-  <rect x="12" y="0" width="8" height="4" fill="#FF6347"/>
-  <rect x="12" y="28" width="8" height="4" fill="#FF6347"/>
-  <!-- Red bands -->
-  <rect x="12" y="8" width="8" height="2" fill="#DC143C"/>
-  <rect x="12" y="22" width="8" height="2" fill="#DC143C"/>
-  <!-- Golden glow -->
-  <rect x="10" y="4" width="2" height="24" fill="#FFED4E" opacity="0.6"/>
-  <rect x="20" y="4" width="2" height="24" fill="#FFED4E" opacity="0.6"/>
-  <!-- Power aura -->
-  <rect x="8" y="6" width="2" height="20" fill="#FF4500" opacity="0.4"/>
-  <rect x="22" y="6" width="2" height="20" fill="#FF4500" opacity="0.4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 如意金箍棒: ornate golden cudgel wreathed in auspicious clouds -->
+  <defs>
+    <linearGradient id="shaft" x1="0" x2="1">
+      <stop offset="0" stop-color="#2a1a0a"/>
+      <stop offset="0.5" stop-color="#5a3a1a"/>
+      <stop offset="1" stop-color="#1a1005"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" x2="1">
+      <stop offset="0" stop-color="#8a5a00"/>
+      <stop offset="0.45" stop-color="#ffdf4f"/>
+      <stop offset="0.6" stop-color="#fffbe0"/>
+      <stop offset="1" stop-color="#8a5a00"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop offset="0" stop-color="#ff5f3f" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#ffd700" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#ffd700" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="32" rx="18" ry="32" fill="url(#aura)"/>
+  <rect x="26.5" y="12" width="11" height="40" fill="url(#shaft)"/>
+  <path d="M26.5 20 q5.5 -3 11 0 M26.5 28 q5.5 3 11 0 M26.5 36 q5.5 -3 11 0 M26.5 44 q5.5 3 11 0" stroke="#ffd23f" stroke-width="1.4" fill="none"/>
+  <rect x="24.5" y="2" width="15" height="12" rx="2.5" fill="url(#gold)"/>
+  <rect x="24.5" y="50" width="15" height="12" rx="2.5" fill="url(#gold)"/>
+  <rect x="24.5" y="5" width="15" height="1.4" fill="#a06d00"/>
+  <rect x="24.5" y="10" width="15" height="1.4" fill="#a06d00"/>
+  <rect x="24.5" y="53" width="15" height="1.4" fill="#a06d00"/>
+  <rect x="24.5" y="58" width="15" height="1.4" fill="#a06d00"/>
+  <path d="M14 24 q-4 -4 0 -7 q3 -3 6 0 q3 -3 6 1" stroke="#fff6d5" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <path d="M50 42 q4 4 0 7 q-3 3 -6 0 q-3 3 -6 -1" stroke="#fff6d5" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 </svg>

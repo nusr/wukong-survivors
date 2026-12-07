@@ -102,6 +102,15 @@ describe("AudioManager", () => {
       expect(mockScene.sound.add).not.toHaveBeenCalled();
     });
 
+    it("plays important effects while a different effect is playing", () => {
+      audioManager.playSfx(SoundEffect.PLAYER_FIRE);
+      audioManager.playSfx(SoundEffect.PLAYER_DEATH);
+      expect(mockScene.sound.add).toHaveBeenCalledWith(
+        SoundEffect.PLAYER_DEATH,
+        expect.any(Object),
+      );
+    });
+
     it("should handle sound object error event", () => {
       // Create a new mock sound object specifically for this test
       const errorSoundMock = {
@@ -139,8 +148,7 @@ describe("AudioManager", () => {
 
   describe("stopMusic", () => {
     it("should stop and destroy music when music exists", () => {
-      // Manually set the music property on the audioManager
-      (audioManager as any).music = currentMockSound;
+      audioManager.playSfx(SoundEffect.PLAYER_HIT);
 
       audioManager.stopMusic();
 

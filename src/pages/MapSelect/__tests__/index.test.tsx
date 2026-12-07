@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import MapSelect from "../index";
 import { MAPS } from "../../../constant/map";
 import { useSaveStore, useAppStore } from "../../../store";
@@ -57,6 +58,20 @@ describe("MapSelect Component", () => {
     const mapCard = screen.getByTestId("map-card-chapter2");
     fireEvent.click(mapCard);
 
+    expect(useAppStore.getState().selectedMapId).toBe("chapter2");
+  });
+
+  it("supports keyboard selection and exposes selected and locked states", async () => {
+    const user = userEvent.setup();
+    render(<MapSelect onConfirm={() => {}} onBack={() => {}} />);
+    const card = screen.getByTestId("map-card-chapter2");
+    expect(screen.getByTestId("map-card-chapter3")).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
+    card.focus();
+    await user.keyboard(" ");
+    expect(card).toHaveAttribute("aria-pressed", "true");
     expect(useAppStore.getState().selectedMapId).toBe("chapter2");
   });
 
@@ -119,5 +134,24 @@ describe("MapSelect Component", () => {
     const selectedCard = screen.getByTestId("map-card-chapter1");
     // Check if it has a class containing "selected" (CSS Modules converts to hash)
     expect(selectedCard.className).toContain("selected");
+  });
+
+  it("should show the first-clear reward for an uncleared chapter", () => {
+    render(<MapSelect onConfirm={() => {}} onBack={() => {}} />);
+
+    expect(screen.queryByTestId("map-cleared-chapter1")).toBeNull();
+    expect(screen.getByTestId("map-clear-reward")).toHaveTextContent(
+      "First clear reward: 500",
+    );
+  });
+
+  it("should mark cleared chapters and show the repeat reward", () => {
+    useSaveStore.setState({ completedChapters: ["chapter1"] });
+    render(<MapSelect onConfirm={() => {}} onBack={() => {}} />);
+
+    expect(screen.getByTestId("map-cleared-chapter1")).toBeInTheDocument();
+    expect(screen.getByTestId("map-clear-reward")).toHaveTextContent(
+      "Clear reward: 100",
+    );
   });
 });

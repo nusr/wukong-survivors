@@ -3,7 +3,6 @@ import { test, expect } from "./util";
 test("stats page loads correctly", async ({ page }) => {
   // Navigate to stats page
   await page.click('[data-testid="stats-button"]');
-  await page.waitForTimeout(500); // Wait for page to load
 
   // Check that the page title is present
   await expect(page.locator('[data-testid="page-title"]')).toBeVisible();
@@ -76,7 +75,6 @@ test("stats page loads correctly", async ({ page }) => {
 
 test("can go back to home from stats", async ({ page }) => {
   await page.click('[data-testid="stats-button"]');
-  await page.waitForTimeout(500); // Wait for page to load
 
   // Click back button using JavaScript to avoid GitHub link intercepting click
   await page.$eval('[data-testid="back-to-home-button"]', (button) =>

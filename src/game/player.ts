@@ -125,7 +125,7 @@ export class Player {
 
       // Normalize diagonal movement speed to maintain consistent speed
       if (velocityX !== 0 && velocityY !== 0) {
-        const diagonalFactor = 0.707; // 1/sqrt(2) to maintain same magnitude
+        const diagonalFactor = Math.SQRT1_2; // 1/sqrt(2) keeps the same magnitude
         velocityX *= diagonalFactor;
         velocityY *= diagonalFactor;
       }
@@ -189,7 +189,7 @@ export class Player {
     this.experience += actualExp;
 
     // Check if player should level up
-    if (this.experience >= this.experienceToNextLevel) {
+    while (this.experience >= this.experienceToNextLevel) {
       this.levelUp();
     }
   }

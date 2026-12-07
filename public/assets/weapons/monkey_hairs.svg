@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 毫毛分身: a little golden monkey clone conjured from a single hair (faces right) -->
+  <defs>
+    <radialGradient id="aura">
+      <stop offset="0.5" stop-color="#ffe066" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffe066" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="url(#aura)"/>
+  <path d="M14 44 q-10 -2 -8 -14 q2 -6 6 -4" stroke="#b8860b" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="28" cy="42" rx="12" ry="11" fill="#c8901e"/>
+  <ellipse cx="30" cy="44" rx="7" ry="7" fill="#f2c27b"/>
+  <circle cx="36" cy="24" r="12" fill="#c8901e"/>
+  <circle cx="25" cy="23" r="4" fill="#c8901e"/><circle cx="25" cy="23" r="2.2" fill="#f2c27b"/>
+  <ellipse cx="39" cy="27" rx="8" ry="7" fill="#f2c27b"/>
+  <rect x="25" y="13" width="22" height="3.5" rx="1.5" fill="#ffd23f" stroke="#8a5a00" stroke-width="0.7"/>
+  <circle cx="37" cy="24" r="1.8" fill="#1a1a1a"/><circle cx="43" cy="24" r="1.8" fill="#1a1a1a"/>
+  <circle cx="37.6" cy="23.4" r="0.6" fill="#ffffff"/><circle cx="43.6" cy="23.4" r="0.6" fill="#ffffff"/>
+  <path d="M38 30 q3 2 6 0" stroke="#7a3b10" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <path d="M38 40 l14 -12" stroke="#d62828" stroke-width="3" stroke-linecap="round"/>
+  <path d="M51 29 l4 -4" stroke="#ffd23f" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="22" cy="54" rx="5" ry="3" fill="#8a5a1a"/><ellipse cx="34" cy="54" rx="5" ry="3" fill="#8a5a1a"/>
+</svg>

@@ -202,6 +202,28 @@ describe("ExperienceManager", () => {
     expect(mockCollect).toHaveBeenCalled();
   });
 
+  it("persists coins collected in the same frame once and keeps other drops", () => {
+    experienceManager.spawnCoin(100, 100, 2);
+    experienceManager.spawnGem(100, 100, 3);
+    experienceManager.spawnCoin(100, 100, 5);
+    const items = (experienceManager as any).collectibles;
+    const gem = items[1];
+    items[0].update = vi.fn().mockReturnValue(true);
+    items[1].update = vi.fn().mockReturnValue(false);
+    items[2].update = vi.fn().mockReturnValue(true);
+    items[0].collect = vi.fn();
+    items[2].collect = vi.fn();
+    const addGold = vi.spyOn(useSaveStore.getState(), "addGold");
+
+    experienceManager.update();
+
+    expect(addGold).toHaveBeenCalledTimes(1);
+    expect(addGold).toHaveBeenCalledWith(7);
+    expect(useSaveStore.getState().totalGold).toBe(7);
+    expect((experienceManager as any).collectibles).toEqual([gem]);
+    addGold.mockRestore();
+  });
+
   it("should clear all collectibles with clear method", () => {
     // Spawn three collectibles
     experienceManager.spawnGem(100, 100, 5);
@@ -273,5 +295,23 @@ describe("ExperienceManager", () => {
 
     // Verify no tweens were created
     expect(mockTweensAdd).not.toHaveBeenCalled();
+  });
+
+  it("persists coins collected at victory in a single update", async () => {
+    experienceManager.spawnCoin(100, 100, 2);
+    experienceManager.spawnCoin(200, 200, 5);
+    const items = (experienceManager as any).collectibles;
+    items.forEach((item: CollectibleItem) => { item.collect = vi.fn(); });
+    const addGold = vi.spyOn(useSaveStore.getState(), "addGold");
+    MOCK_SCENE.tweens.add.mockImplementation((config: any) => {
+      config.onComplete();
+    });
+
+    await experienceManager.collectAllItems();
+
+    expect(addGold).toHaveBeenCalledTimes(1);
+    expect(addGold).toHaveBeenCalledWith(7);
+    expect(useSaveStore.getState().totalGold).toBe(7);
+    addGold.mockRestore();
   });
 });

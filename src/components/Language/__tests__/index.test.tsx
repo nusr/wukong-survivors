@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import LanguageSelect from "../index";
 import i18n from "../../../i18n";
 
@@ -28,7 +28,7 @@ describe("LanguageSelect", () => {
   });
 
   it("should have current language selected", async () => {
-    i18n.changeLanguage("zh-CN");
+    await i18n.changeLanguage("zh-CN");
 
     render(<LanguageSelect />);
 
@@ -36,28 +36,28 @@ describe("LanguageSelect", () => {
     expect(select.value).toBe("zh-CN");
   });
 
-  it("should call changeLanguage when selection changes", () => {
+  it("should call changeLanguage when selection changes", async () => {
     render(<LanguageSelect />);
 
     const select = screen.getByRole("combobox");
     fireEvent.change(select, { target: { value: "ja-JP" } });
 
-    expect(i18n.language).toBe("ja-JP");
+    await waitFor(() => expect(i18n.language).toBe("ja-JP"));
   });
 
-  it("should handle language change to different languages", () => {
+  it("should handle language change to different languages", async () => {
     render(<LanguageSelect />);
 
     const select = screen.getByRole("combobox");
 
     fireEvent.change(select, { target: { value: "de-DE" } });
-    expect(i18n.language).toBe("de-DE");
+    await waitFor(() => expect(i18n.language).toBe("de-DE"));
 
     fireEvent.change(select, { target: { value: "fr-FR" } });
-    expect(i18n.language).toBe("fr-FR");
+    await waitFor(() => expect(i18n.language).toBe("fr-FR"));
 
     fireEvent.change(select, { target: { value: "ko-KR" } });
-    expect(i18n.language).toBe("ko-KR");
+    await waitFor(() => expect(i18n.language).toBe("ko-KR"));
   });
 
   it("should have correct number of language options", () => {

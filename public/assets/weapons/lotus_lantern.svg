@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 宝莲灯: Chenxiang's lotus lantern radiating holy light -->
+  <defs>
+    <radialGradient id="light" cx="0.5" cy="0.45">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#ffe0ef" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ff8fc7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="petal" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e0447f"/>
+      <stop offset="1" stop-color="#ffe3f0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="30" r="30" fill="url(#light)"/>
+  <path d="M30 2 h4 v6 h-4z" fill="#d4a017"/>
+  <path d="M24 10 h16 l-3 4 h-10z" fill="#d4a017"/>
+  <path d="M32 14 C22 18 20 30 32 40 C44 30 42 18 32 14 Z" fill="#fff6c8" stroke="#d4a017" stroke-width="1.2"/>
+  <circle cx="32" cy="27" r="5" fill="#ffffff"/>
+  <path d="M32 44 C26 40 22 34 24 28 C28 32 31 36 32 44 Z" fill="url(#petal)"/>
+  <path d="M32 44 C38 40 42 34 40 28 C36 32 33 36 32 44 Z" fill="url(#petal)"/>
+  <path d="M32 46 C22 46 14 40 12 32 C20 34 27 38 32 46 Z" fill="url(#petal)"/>
+  <path d="M32 46 C42 46 50 40 52 32 C44 34 37 38 32 46 Z" fill="url(#petal)"/>
+  <path d="M32 48 C24 50 16 48 10 42 C18 42 26 44 32 48 Z" fill="url(#petal)" opacity="0.9"/>
+  <path d="M32 48 C40 50 48 48 54 42 C46 42 38 44 32 48 Z" fill="url(#petal)" opacity="0.9"/>
+  <ellipse cx="32" cy="52" rx="12" ry="3" fill="#2e8b57"/>
+  <path d="M32 55 v7" stroke="#2e8b57" stroke-width="2.5"/>
+</svg>

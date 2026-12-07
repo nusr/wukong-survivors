@@ -1,19 +1,30 @@
-<svg width="32" height="32" xmlns="http://www.w3.org/2000/svg">
-  <!-- Demon Subduing Mace - 降魔杵 -->
-  <!-- Handle -->
-  <rect x="14" y="14" width="4" height="16" fill="#8B4513"/>
-  <rect x="13" y="28" width="6" height="2" fill="#654321"/>
-  <!-- Mace head -->
-  <rect x="12" y="6" width="8" height="8" fill="#DAA520"/>
-  <rect x="13" y="7" width="6" height="6" fill="#FFD700"/>
-  <!-- Spikes -->
-  <polygon points="16,2 14,6 18,6" fill="#FFD700"/>
-  <polygon points="10,10 12,8 12,12" fill="#FFD700"/>
-  <polygon points="22,10 20,8 20,12" fill="#FFD700"/>
-  <!-- Buddhist symbols -->
-  <rect x="15" y="9" width="2" height="2" fill="#DC143C"/>
-  <circle cx="16" cy="10" r="1" fill="#FFFFFF"/>
-  <!-- Glow -->
-  <rect x="10" y="8" width="2" height="4" fill="#FFED4E" opacity="0.4"/>
-  <rect x="20" y="8" width="2" height="4" fill="#FFED4E" opacity="0.4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 降魔杵: a Buddhist vajra pestle with three-pronged heads -->
+  <defs>
+    <linearGradient id="gold" x1="0" x2="1">
+      <stop offset="0" stop-color="#7a4d00"/>
+      <stop offset="0.5" stop-color="#ffd84a"/>
+      <stop offset="0.65" stop-color="#fff6c8"/>
+      <stop offset="1" stop-color="#7a4d00"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#fff2a8" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#fff2a8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="32" rx="16" ry="31" fill="url(#glow)"/>
+  <path d="M32 2 L35 14 L32 18 L29 14 Z" fill="url(#gold)"/>
+  <path d="M24 6 Q22 14 29 19 L30 17 Q26 13 26 7 Z" fill="url(#gold)"/>
+  <path d="M40 6 Q42 14 35 19 L34 17 Q38 13 38 7 Z" fill="url(#gold)"/>
+  <ellipse cx="32" cy="21" rx="7" ry="3.5" fill="url(#gold)" stroke="#8a5a00" stroke-width="0.8"/>
+  <rect x="29.5" y="24" width="5" height="16" rx="1.5" fill="#b22222"/>
+  <rect x="29.5" y="27" width="5" height="1.5" fill="#ffd84a"/>
+  <rect x="29.5" y="31.5" width="5" height="1.5" fill="#ffd84a"/>
+  <rect x="29.5" y="36" width="5" height="1.5" fill="#ffd84a"/>
+  <ellipse cx="32" cy="43" rx="7" ry="3.5" fill="url(#gold)" stroke="#8a5a00" stroke-width="0.8"/>
+  <path d="M32 62 L35 50 L32 46 L29 50 Z" fill="url(#gold)"/>
+  <path d="M24 58 Q22 50 29 45 L30 47 Q26 51 26 57 Z" fill="url(#gold)"/>
+  <path d="M40 58 Q42 50 35 45 L34 47 Q38 51 38 57 Z" fill="url(#gold)"/>
+  <circle cx="32" cy="21" r="1.6" fill="#e0115f"/>
+  <circle cx="32" cy="43" r="1.6" fill="#e0115f"/>
 </svg>

@@ -51,13 +51,16 @@ const CharacterSelect: React.FC<CharacterSelectProps> = ({
           const isSelected = selectedCharacter?.id === character.id;
 
           return (
-            <div
+            <button
+              type="button"
               key={character.id}
               className={`${styles.characterCard} ${isUnlocked ? styles.unlocked : styles.locked} ${isSelected ? styles.selected : ""}`}
               data-testid={`character-card-${character.id}`}
+              aria-disabled={!isUnlocked}
+              aria-pressed={isSelected}
               onClick={() => handleCharacterClick(character)}
             >
-              <div className={styles.characterIcon}>
+              <span className={styles.characterIcon}>
                 {isUnlocked ? (
                   <img
                     src={getCharacterImagePath(character.id)}
@@ -68,18 +71,18 @@ const CharacterSelect: React.FC<CharacterSelectProps> = ({
                     }}
                   />
                 ) : (
-                  <div className={styles.lockedIcon}>🔒</div>
+                  <span className={styles.lockedIcon}>🔒</span>
                 )}
-              </div>
+              </span>
 
-              <div className={styles.characterName}>
+              <span className={styles.characterName}>
                 {isUnlocked
                   ? t(`characters.${character.id}.name`)
                   : t(`unlockConditions.${character.unlockCondition.type}`, {
                       value: character.unlockCondition.value,
                     })}
-              </div>
-            </div>
+              </span>
+            </button>
           );
         })}
       </div>
@@ -92,7 +95,7 @@ const CharacterSelect: React.FC<CharacterSelectProps> = ({
           </p>
           <div className={styles.stats}>
             <div className={styles.stat}>
-              <span className={styles.statName}>❤️ {t("stats.level")}</span>
+              <span className={styles.statName}>❤️ {t("upgrades.health.name")}</span>
               <span className={styles.statValue}>
                 {selectedCharacter.stats.baseHealth}
               </span>

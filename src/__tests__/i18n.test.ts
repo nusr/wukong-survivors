@@ -1,5 +1,13 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import i18nConfig, { SupportLanguageCodes } from "../i18n";
+import { readdirSync } from "node:fs";
+import { resolve } from "node:path";
+import i18nConfig, { SupportLanguageCodes, loadTranslation } from "../i18n";
+import {
+  mockAddResourceBundle,
+  mockChangeLanguage,
+  mockHasResourceBundle,
+} from "../__mocks__/react-i18next";
+import enUS from "../locales/en-US.json";
 
 // Mock navigator.language
 Object.defineProperty(window.navigator, "language", {
@@ -64,6 +72,42 @@ describe("i18n Configuration", () => {
     it("should handle partial language codes", async () => {
       const result = await i18nConfig.changeLanguage("zh" as any);
       expect(result).toMatch(/zh-/);
+    });
+  });
+
+  describe("Lazy translations", () => {
+    it("should list exactly the locale files that exist", () => {
+      const files = readdirSync(resolve(__dirname, "../locales"))
+        .filter((file) => file.endsWith(".json"))
+        .map((file) => file.replace(".json", ""));
+      expect([...SupportLanguageCodes].sort()).toEqual(files.sort());
+    });
+
+    it("should load every supported locale on demand", async () => {
+      for (const lang of SupportLanguageCodes) {
+        const translation = await loadTranslation(lang);
+        expect(translation?.stats).toBeDefined();
+      }
+      expect(await loadTranslation("en-US")).toBe(enUS);
+    });
+
+    it("should add a missing resource bundle before switching", async () => {
+      await i18nConfig.changeLanguage("en-US");
+      mockHasResourceBundle.mockReturnValueOnce(false);
+      await i18nConfig.changeLanguage("fr-FR");
+      expect(mockAddResourceBundle).toHaveBeenCalledWith(
+        "fr-FR",
+        "translation",
+        expect.objectContaining({ stats: expect.any(Object) }),
+      );
+    });
+
+    it("should not reload a bundle that is already present", async () => {
+      await i18nConfig.changeLanguage("en-US");
+      mockAddResourceBundle.mockClear();
+      mockHasResourceBundle.mockReturnValueOnce(true);
+      await i18nConfig.changeLanguage("es-ES");
+      expect(mockAddResourceBundle).not.toHaveBeenCalled();
     });
   });
 
@@ -149,6 +193,35 @@ describe("i18n Configuration", () => {
   });
 
   describe("Multiple Language Changes", () => {
+    it("serializes concurrent switches and persists the last requested language", async () => {
+      await i18nConfig.changeLanguage("en-US");
+      mockHasResourceBundle.mockReturnValue(true);
+      let finishFirst!: () => void;
+      mockChangeLanguage.mockImplementationOnce(
+        () => new Promise<void>((complete) => { finishFirst = complete; }),
+      );
+      const first = i18nConfig.changeLanguage("fr-FR");
+      await vi.waitFor(() => expect(finishFirst).toBeDefined());
+      const second = i18nConfig.changeLanguage("ja-JP");
+      finishFirst();
+      await Promise.all([first, second]);
+      expect(mockChangeLanguage).toHaveBeenLastCalledWith("ja-JP");
+      expect(i18nConfig.language).toBe("ja-JP");
+      mockHasResourceBundle.mockReset();
+      mockHasResourceBundle.mockReturnValue(false);
+    });
+
+    it("allows another switch after a language change fails", async () => {
+      await i18nConfig.changeLanguage("en-US");
+      mockHasResourceBundle.mockReturnValue(true);
+      mockChangeLanguage.mockRejectedValueOnce(new Error("load failed"));
+      await expect(i18nConfig.changeLanguage("fr-FR")).rejects.toThrow("load failed");
+      expect(i18nConfig.language).toBe("en-US");
+      await expect(i18nConfig.changeLanguage("ja-JP")).resolves.toBe("ja-JP");
+      mockHasResourceBundle.mockReset();
+      mockHasResourceBundle.mockReturnValue(false);
+    });
+
     it("should handle rapid language changes", async () => {
       await i18nConfig.changeLanguage("zh-CN");
       await i18nConfig.changeLanguage("ja-JP");

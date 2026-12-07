@@ -9,6 +9,7 @@ import {
 } from "../constant";
 import { useSaveStore } from "../store";
 import type { GameScene } from "./GameScene";
+import { SpritePool } from "./SpritePool";
 
 interface Position {
   x: number;
@@ -26,6 +27,8 @@ export class CollectibleItem {
   private magnetized: boolean;
   private collectRadius: number;
   private magnetRadius: number;
+  private pool?: SpritePool;
+  private released = false;
 
   constructor(
     scene: GameScene,
@@ -33,8 +36,10 @@ export class CollectibleItem {
     y: number,
     type: CollectibleType,
     value: number = 0,
+    pool?: SpritePool,
   ) {
     this.scene = scene;
+    this.pool = pool;
     this.type = type;
     this.value = value;
     this.magnetized = false;
@@ -58,7 +63,9 @@ export class CollectibleItem {
 
     // Create sprite with responsive scaling
     const itemSize = scaleManager.scaleValue(DEFAULT_SPRITE_SIZE);
-    this.sprite = scene.physics.add.sprite(x, y, textureName);
+    this.sprite = pool
+      ? pool.acquire(x, y, textureName)
+      : scene.physics.add.sprite(x, y, textureName);
     this.sprite.setDisplaySize(itemSize, itemSize);
     // Set collision body to match sprite size
     this.sprite.body?.setSize(itemSize, itemSize);
@@ -71,7 +78,7 @@ export class CollectibleItem {
   ): boolean {
     const dx = playerPos.x - this.sprite.x;
     const dy = playerPos.y - this.sprite.y;
-    const distance = Math.sqrt(dx * dx + dy * dy);
+    const distanceSquared = dx * dx + dy * dy;
 
     const collectBonusFactor = 1 + collectRangeBonus;
     const magnetBonusFactor = 1 + magnetBonus;
@@ -85,24 +92,25 @@ export class CollectibleItem {
     );
 
     // Collected
-    if (distance < adjustedCollectRadius) {
+    if (distanceSquared < adjustedCollectRadius * adjustedCollectRadius) {
       return true; // Return true to indicate collection
     }
 
     // Magnetic attraction
-    if (distance < adjustedMagnetRadius) {
+    if (distanceSquared < adjustedMagnetRadius * adjustedMagnetRadius) {
       this.magnetized = true;
     }
 
     if (this.magnetized) {
       const speed = 300;
+      const distance = Math.sqrt(distanceSquared);
       this.sprite.setVelocity((dx / distance) * speed, (dy / distance) * speed);
     }
 
     return false;
   }
 
-  public collect(): void {
+  public collect(recordGold = true): void {
     // Collection animation
     this.scene.tweens.add({
       targets: this.sprite,
@@ -110,18 +118,24 @@ export class CollectibleItem {
       scale: 1.5,
       duration: 200,
       onComplete: () => {
-        this.sprite.destroy();
+        this.destroy();
       },
     });
 
     // Handle coin collection immediately
-    if (this.type === "coin") {
+    if (this.type === "coin" && recordGold) {
       useSaveStore.getState().addGold(this.value);
     }
   }
 
   public destroy(): void {
-    this.sprite?.destroy();
+    if (this.released) return;
+    this.released = true;
+    if (this.pool) {
+      this.pool.release(this.sprite);
+    } else {
+      this.sprite?.destroy();
+    }
   }
 }
 
@@ -130,10 +144,12 @@ export class ExperienceManager {
   private scene: GameScene;
   private player: Player;
   private collectibles: CollectibleItem[] = [];
+  private pool: SpritePool;
 
   constructor(scene: GameScene, player: Player) {
     this.scene = scene;
     this.player = player;
+    this.pool = new SpritePool(scene);
   }
 
   // Update all collectibles (gems and coins)
@@ -141,6 +157,8 @@ export class ExperienceManager {
     const playerPos = this.scene.getPlayerPosition();
     const collectRangeBonus = this.player?.collectRange || 0;
     const magnetBonus = this.player?.magnetBonus || 0;
+    let remainingStart = this.collectibles.length;
+    let collectedGold = 0;
     for (let i = this.collectibles.length - 1; i >= 0; i--) {
       const collectible = this.collectibles[i];
       if (collectible.update(playerPos, collectRangeBonus, magnetBonus)) {
@@ -148,21 +166,35 @@ export class ExperienceManager {
         if (collectible.type === "gem") {
           this.player.addExperience(collectible.value);
         }
-        collectible.collect();
-        this.collectibles.splice(i, 1);
+        if (collectible.type === "coin") collectedGold += collectible.value;
+        collectible.collect(false);
+      } else {
+        this.collectibles[--remainingStart] = collectible;
       }
     }
+    if (remainingStart > 0) {
+      this.collectibles.copyWithin(0, remainingStart);
+      this.collectibles.length -= remainingStart;
+    }
+    if (collectedGold > 0) useSaveStore.getState().addGold(collectedGold);
   }
 
   // Spawn a gem at specified position with given value
   public spawnGem(x: number, y: number, value: number): void {
-    const gem = new CollectibleItem(this.scene, x, y, "gem", value);
+    const gem = new CollectibleItem(this.scene, x, y, "gem", value, this.pool);
     this.collectibles.push(gem);
   }
 
   // Spawn a gold coin at specified position with given value
   public spawnCoin(x: number, y: number, value: number): void {
-    const coin = new CollectibleItem(this.scene, x, y, "coin", value);
+    const coin = new CollectibleItem(
+      this.scene,
+      x,
+      y,
+      "coin",
+      value,
+      this.pool,
+    );
     this.collectibles.push(coin);
   }
 
@@ -172,6 +204,7 @@ export class ExperienceManager {
       collectible.destroy();
     }
     this.collectibles = [];
+    this.pool.clear();
   }
 
   // Collect all remaining items with animation
@@ -181,11 +214,15 @@ export class ExperienceManager {
     }
 
     let completedCount = 0;
-    const totalCollectibles = this.collectibles.length;
+    let collectedGold = 0;
+    // Take ownership so the regular update loop can't collect them twice
+    const items = this.collectibles;
+    this.collectibles = [];
+    const totalCollectibles = items.length;
+    const playerPos = this.scene.getPlayerPosition();
 
     return new Promise((resolve) => {
-      for (const collectible of this.collectibles) {
-        const playerPos = this.scene.getPlayerPosition();
+      for (const collectible of items) {
         this.scene.tweens.add({
           targets: collectible.sprite,
           x: playerPos.x,
@@ -197,12 +234,17 @@ export class ExperienceManager {
             // Collect the item after animation completes
             if (collectible.type === "gem") {
               this.player.addExperience(collectible.value);
+            } else {
+              collectedGold += collectible.value;
             }
-            collectible.collect();
+            collectible.collect(false);
 
             // Check if all animations are completed
             completedCount++;
             if (completedCount === totalCollectibles) {
+              if (collectedGold > 0) {
+                useSaveStore.getState().addGold(collectedGold);
+              }
               resolve();
             }
           },

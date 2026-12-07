@@ -1,9 +1,17 @@
 import { test, expect } from "./util";
+import { CHARACTERS_DATA } from "../src/constant/characters";
+import { WEAPONS, ELIXIRS } from "../src/constant/rewards";
+import { ENEMIES_DATA } from "../src/constant/enemies";
+
+// The wiki lists every entry of these constants
+const CHARACTER_COUNT = Object.keys(CHARACTERS_DATA).length;
+const WEAPON_COUNT = Object.keys(WEAPONS).length;
+const ELIXIR_COUNT = Object.keys(ELIXIRS).length;
+const ENEMY_COUNT = Object.keys(ENEMIES_DATA).length;
 
 test("wiki page loads correctly", async ({ page }) => {
   // Navigate to wiki page
   await page.click('[data-testid="wiki-button"]');
-  await page.waitForTimeout(500); // Wait for page to load
 
   // Check that the page title is present
   await expect(page.locator('[data-testid="page-title"]')).toBeVisible();
@@ -48,7 +56,6 @@ test("wiki page loads correctly", async ({ page }) => {
 
 test("can see all wiki sections", async ({ page }) => {
   await page.click('[data-testid="wiki-button"]');
-  await page.waitForTimeout(500);
 
   // Check that all sections are present
   await expect(page.locator('[data-testid="wiki-maps-section"]')).toBeVisible();
@@ -68,45 +75,38 @@ test("can see all wiki sections", async ({ page }) => {
 
 test("can view content in wiki sections", async ({ page }) => {
   await page.click('[data-testid="wiki-button"]');
-  await page.waitForTimeout(500); // Wait for page to load
 
   // Expand maps section and check content exists
   await page.locator('[data-testid="wiki-maps-section"]').click();
-  await page.waitForTimeout(300); // Wait for section to expand
   await expect(page.locator('[data-testid^="wiki-item-maps-"]')).toHaveCount(6); // Updated count of maps
 
   // Expand characters section and check content exists
   await page.locator('[data-testid="wiki-characters-section"]').click();
-  await page.waitForTimeout(300); // Wait for section to expand
   await expect(
     page.locator('[data-testid^="wiki-item-characters-"]'),
-  ).toHaveCount(28); // Updated count of characters
+  ).toHaveCount(CHARACTER_COUNT);
 
   // Expand weapons section and check content exists
   await page.locator('[data-testid="wiki-weapons-section"]').click();
-  await page.waitForTimeout(300); // Wait for section to expand
   await expect(page.locator('[data-testid^="wiki-item-weapons-"]')).toHaveCount(
-    35,
-  ); // Updated count of weapons
+    WEAPON_COUNT,
+  );
 
   // Expand elixirs section and check content exists
   await page.locator('[data-testid="wiki-elixirs-section"]').click();
-  await page.waitForTimeout(300); // Wait for section to expand
   await expect(page.locator('[data-testid^="wiki-item-elixirs-"]')).toHaveCount(
-    11,
-  ); // Updated count of elixirs
+    ELIXIR_COUNT,
+  );
 
   // Expand enemies section and check content exists
   await page.locator('[data-testid="wiki-enemies-section"]').click();
-  await page.waitForTimeout(300); // Wait for section to expand
   await expect(page.locator('[data-testid^="wiki-item-enemies-"]')).toHaveCount(
-    24,
-  ); // Updated count of enemies
+    ENEMY_COUNT,
+  );
 });
 
 test("can go back to home from wiki", async ({ page }) => {
   await page.click('[data-testid="wiki-button"]');
-  await page.waitForTimeout(500); // Wait for page to load
 
   // Click back button using JavaScript to avoid GitHub link intercepting click
   await page.$eval('[data-testid="back-to-home-button"]', (element) => {

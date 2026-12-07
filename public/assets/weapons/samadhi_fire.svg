@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 三昧真火: Red Boy's True Fire of Samadhi with a blue-white core -->
+  <defs>
+    <radialGradient id="outer" cx="0.5" cy="0.7" r="0.6">
+      <stop offset="0" stop-color="#ffd000"/>
+      <stop offset="0.55" stop-color="#ff5a00"/>
+      <stop offset="1" stop-color="#b30000"/>
+    </radialGradient>
+    <radialGradient id="core" cx="0.5" cy="0.75" r="0.6">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#9fe7ff"/>
+      <stop offset="1" stop-color="#2f7dff"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.6">
+      <stop offset="0" stop-color="#ff8c00" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ff8c00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="36" r="30" fill="url(#glow)"/>
+  <path d="M32 2 C36 12 48 16 48 34 C52 30 52 24 51 20 C58 28 58 40 52 49 C47 57 40 61 32 61 C24 61 17 57 12 49 C6 40 6 28 13 20 C12 24 12 30 16 34 C16 22 26 16 24 6 C28 10 30 6 32 2 Z" fill="url(#outer)" stroke="#7a0000" stroke-width="1"/>
+  <path d="M32 22 C35 30 42 33 41 44 C40 52 36 56 32 56 C28 56 24 52 23 44 C22 36 28 32 27 26 C30 28 31 25 32 22 Z" fill="url(#core)"/>
+  <circle cx="32" cy="47" r="4" fill="#ffffff"/>
+</svg>

@@ -155,6 +155,30 @@
       "name": "Cavalo Dragão Branco",
       "description": "Príncipe Dragão em forma de cavalo, corcel celestial veloz"
     },
+    "nezha": {
+      "name": "Nezha",
+      "description": "Terceiro Príncipe Lótus, guerreiro veloz com o Anel do Universo"
+    },
+    "silver_horn_king": {
+      "name": "Rei Chifre de Prata",
+      "description": "Demônio da Caverna de Lótus, amarra inimigos com a Corda Dourada"
+    },
+    "golden_horn_king": {
+      "name": "Rei Chifre de Ouro",
+      "description": "Rei demônio da Caverna de Lótus com a Cabaça de Ouro Púrpura"
+    },
+    "guanyin": {
+      "name": "Guanyin",
+      "description": "Bodhisattva da Misericórdia, grande sorte e o Frasco de Pureza de Jade"
+    },
+    "chenxiang": {
+      "name": "Chenxiang",
+      "description": "Jovem herói que partiu a montanha, empunha a Lanterna de Lótus"
+    },
+    "six_eared_macaque": {
+      "name": "Macaco de Seis Orelhas",
+      "description": "O falso Rei Macaco, comanda incontáveis clones de macaco"
+    },
     "unlockCharacter": "Desbloquear personagem",
     "locked": "Bloqueado",
     "unlockCondition": "Condição de desbloqueio",
@@ -163,6 +187,10 @@
     "title": "Personagem"
   },
   "maps": {
+    "cleared": "Concluído",
+    "firstClearReward": "Recompensa da primeira vitória",
+    "clearReward": "Recompensa",
+    "enemyStrength": "PV inimigos no fim",
     "chapter1": {
       "name": "Capítulo 1 - Caverna de Lobos e Tigres",
       "description": "Primeiros passos da jornada, provações da Montanha do Vento Negro"
@@ -199,6 +227,9 @@
     "chapter": "Completar capítulo {value} "
   },
   "shop": {
+    "level": "Nível",
+    "effect": "Atual",
+    "next": "Próximo",
     "title": "Melhorias permanentes",
     "hint": "Melhore as características permanentes para se tornar mais forte!",
     "infoText": "* Reset devolve 100% do ouro gasto",
@@ -321,6 +352,30 @@
     "dragon_scale_sword": {
       "name": "Espada Escama de Dragão",
       "description": "Lâmina do Dragão Branco com escamas de dragão, dispara projéteis rastreadores"
+    },
+    "samadhi_fire": {
+      "name": "Fogo Samadhi",
+      "description": "O verdadeiro fogo Samadhi do Menino Vermelho deixa campos em chamas"
+    },
+    "golden_cymbals": {
+      "name": "Címbalos Dourados",
+      "description": "Os címbalos do Rei Sobrancelha Amarela se fecham, prendendo e atordoando demônios"
+    },
+    "spider_silk": {
+      "name": "Seda de Aranha",
+      "description": "Teias da Caverna de Seda que prendem e desaceleram muito os inimigos"
+    },
+    "lotus_lantern": {
+      "name": "Lanterna de Lótus",
+      "description": "A lanterna de Chenxiang, luz sagrada que salta entre inimigos"
+    },
+    "monkey_hairs": {
+      "name": "Clones de Pelo de Macaco",
+      "description": "Arranque um pelo para invocar clones de macaco que caçam inimigos"
+    },
+    "xiaotian_hound": {
+      "name": "Cão Xiaotian",
+      "description": "O cão celestial de Erlang Shen morde automaticamente inimigos próximos"
     },
     "three_pointed_blade": {
       "name": "Lâmina de Três Pontas",

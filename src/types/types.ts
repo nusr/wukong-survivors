@@ -37,6 +37,8 @@ export interface PermanentUpgrade {
   maxLevel: number;
   cost: (level: number) => number;
   effect: (level: number) => number;
+  /** Effect is a ratio (0.02) and should be displayed as a percentage (2%) */
+  isPercent?: boolean;
 }
 
 // Game save interface
@@ -46,6 +48,10 @@ export type GameSave = {
   totalPlayTime: number;
   bestSurvivalTime: number;
   completedChapters: MapType[];
+  /** Gold ever collected; spending never decreases it (used for unlocks) */
+  lifetimeGold: number;
+  /** Gold spent on permanent upgrades since the last reset (refundable) */
+  spentGold: number;
 } & Record<PermanentUpgradeType, number>;
 
 export type Screen =
