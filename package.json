@@ -30,7 +30,7 @@
     "format:check": "oxfmt --check"
   },
   "dependencies": {
-    "@sentry/react": "^11.23.0",
+    "@sentry/react": "^11.25.0",
     "i18next": "^27.2.11",
     "phaser": "^4.2.1",
     "react": "^19.3.1",
